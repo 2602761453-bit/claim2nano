@@ -79,7 +79,9 @@ class Vocabulary:
             for synonym in sorted(relation.synonyms, key=len, reverse=True):
                 escaped = re.escape(synonym)
                 if re.match(r"[A-Za-z]", synonym):
-                    pattern = re.compile(rf"(?<![A-Za-z]){escaped}(?![A-Za-z])", re.IGNORECASE)
+                    # Do not classify hyphenated identifiers such as
+                    # "all-cause" / "cause-specific" as causal relations.
+                    pattern = re.compile(rf"(?<![A-Za-z-]){escaped}(?![A-Za-z-])", re.IGNORECASE)
                 else:
                     pattern = re.compile(escaped, re.IGNORECASE)
                 patterns.append((pattern, relation))

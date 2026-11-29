@@ -1,4 +1,4 @@
-# Claim2Nano 中文使用说明
+# Claim2Nano V2 中文使用说明
 
 **证据锚定式科研断言拆解与纳米出版物生成 Agent Skill**
 
@@ -29,7 +29,7 @@ JSON 与 RDF/TriG 纳米出版物。
 | 输入识别 | Markdown、纯文本、JSON、PDF、DOI/PMID、外部元数据 |
 | 断言拆解 | Agent 候选断言 + 确定性回退；复合句拆分并保留条件 |
 | SPO 抽取 | 主体、谓词、客体、关系方向、条件、人群、数值/单位、极性、模态 |
-| 受控词表 | 13 类断言类型、19 类关系、中英文同义词 |
+| 受控词表 | 13 类断言类型、21 类关系、中英文同义词 |
 | 证据对齐 | 精确/规范化引文定位、最小句窗选择、字符偏移、页码/章节、PDF 包围盒 |
 | 证据关系 | `direct_support`、`indirect_support`、`contradicts`、`contextual`、`insufficient` |
 | 来源追踪 | 字段级状态、完整度评分、原文与证据校验和 |
@@ -59,6 +59,15 @@ python scripts/run_claim2nano.py --help
 
 ```bash
 python scripts/run_claim2nano.py demo --output examples/demo_output --language zh
+```
+
+平台 `case.json` 自动识别（保留 `case_id` 与 `output_contract`）：
+
+```bash
+python scripts/run_claim2nano.py run \
+  --input /input/case.json \
+  --output /app/output \
+  --language zh
 ```
 
 运行自定义输入：
@@ -114,7 +123,7 @@ python -m claim2nano validate --output output/demo
 
 ```text
 output/
-├── result.json               # 主结果，符合 schema 1.0.0
+├── result.json               # 主结果，符合 schema 1.1.0
 ├── claims.json               # 全部原子断言
 ├── evidence.json             # 全部证据片段与偏移
 ├── provenance.json           # 来源元数据、字段状态、证据链
@@ -148,10 +157,10 @@ python -m pytest -q
 本次开发环境（2026-11-29，Python 3.14.7，pytest 9.2.0，RDFLib 8.0.0a0）实际结果：
 
 ```text
-36 passed, 48 warnings in 4.84s
+41 passed, 185 warnings in 4.29s
 ```
 
-48 条 warning 来自 RDFLib 内部的 `ConjunctiveGraph` 弃用提示；无失败、无跳过。
+185 条 warning 为 RDFLib 8 弃用提示；无失败、无跳过。
 测试覆盖文本/JSON/PDF 读取、偏移保持、复合句拆解、因果与相关分类、中文示例、
 最小证据裁剪、数值冲突、缺失元数据、重复与矛盾、TriG 结构、CLI、端到端输出、
 Schema 校验及 24 条示例。
@@ -163,20 +172,20 @@ Schema 校验及 24 条示例。
 
 | 指标 | 整段基线 | Claim2Nano 启发式 | Oracle 文本诊断 |
 |---|---:|---:|---:|
-| 原子断言精确率 | 1.000 | 0.790 | 1.000 |
-| 原子断言召回率 | 0.133 | 0.500 | 1.000 |
+| 原子断言精确率 | 1.000 | 0.931 | 1.000 |
+| 原子断言召回率 | 0.133 | 0.900 | 1.000 |
 | 证据精确率 | 1.000 | 1.000 | 0.967 |
-| 证据召回率 | 0.133 | 0.500 | 0.967 |
-| 断言-证据一致性 | 1.000 | 0.933 | 0.800 |
+| 证据召回率 | 0.133 | 0.900 | 0.967 |
+| 断言-证据一致性 | 1.000 | 1.000 | 0.933 |
 | 证据定位准确率 | 1.000 | 1.000 | 1.000 |
-| 平均原子性 | 0.135 | 0.901 | 0.954 |
-| RDF 有效率 | 0.000 | 1.000 | 1.000 |
-| 平均证据长度（字符） | 745.5 | 152.7 | 143.1 |
-| 平均处理时间（秒/文档） | 0.458 | 0.361 | 0.409 |
+| 平均原子性 | 0.325 | 0.981 | 0.992 |
+| RDF 有效率 | 1.000 | 1.000 | 1.000 |
+| 平均证据长度（字符） | 745.5 | 146.7 | 143.1 |
+| 平均处理时间（秒/文档） | 0.499 | 0.481 | 0.434 |
 
 整段基线是本地对照，不是平台官方基线。Oracle 文本诊断不是独立拆解能力比较。
 边界用例中，重复检测与矛盾检测各达到 1.0 精确率与召回率；无证据断言被标记为 invalid。
-官方三个案例与人工修正时间均为 **not_evaluated**，没有编造数字。
+V2 本地启发式从 V1 的 0.790/0.500（精确率/召回率）提升到 0.931/0.900，RDF 有效率保持 1.000。官方三个案例与人工修正时间仍为 **not_evaluated**，没有编造数字。V1/V2 对比见 `docs/V1_V2_COMPARISON.md`。
 
 复现：
 

@@ -9,6 +9,7 @@ import traceback
 from pathlib import Path
 from typing import Any
 
+from .case_loader import CaseError, contract_paths, load_case
 from .claim_decomposer import decompose_document
 from .claim_normalizer import normalize_candidates
 from .claim_validator import validate_claims
@@ -146,6 +147,64 @@ def _uncertainties(claims: list[dict[str, Any]], validation: dict[str, Any]) -> 
     return deduped
 
 
+CONTRACT_SOURCES = {
+    "result": "result.json",
+    "claims": "claims.json",
+    "evidence": "evidence.json",
+    "provenance": "provenance.json",
+    "validation": "validation_report.json",
+    "validation_report": "validation_report.json",
+    "report": "report.md",
+    "report_md": "report.md",
+    "review_queue": "review_queue.json",
+    "manifest": "manifest.json",
+    "nanopublications": "nanopublications",
+}
+
+
+def _apply_output_contract(output_dir: Path, contract: dict[str, Any]) -> dict[str, Any]:
+    """Copy our typed artifacts to caller-declared paths and report coverage."""
+    import shutil
+
+    requested = contract_paths(contract)
+    produced: list[dict[str, Any]] = []
+    missing: list[str] = []
+    for name, relative in requested.items():
+        key = name.strip().lower().replace("-", "_")
+        source_rel = CONTRACT_SOURCES.get(key)
+        if not source_rel:
+            missing.append(name)
+            produced.append({"name": name, "path": relative, "status": "unsupported_contract_artifact"})
+            continue
+        source = output_dir / source_rel
+        target = output_dir / relative
+        if not source.exists():
+            missing.append(name)
+            produced.append({"name": name, "path": relative, "status": "source_not_generated"})
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if source.is_dir():
+                if target.exists() and target.is_dir():
+                    shutil.copytree(source, target, dirs_exist_ok=True)
+                else:
+                    shutil.copytree(source, target)
+            else:
+                if source.resolve() != target.resolve():
+                    shutil.copyfile(source, target)
+            produced.append({"name": name, "path": relative, "status": "produced", "source": source_rel})
+        except Exception as exc:
+            missing.append(name)
+            produced.append({"name": name, "path": relative, "status": "copy_failed", "error": str(exc)})
+    return {
+        "status": "complete" if not missing else ("partial" if produced else "not_applicable"),
+        "contract": contract,
+        "requested_artifacts": requested,
+        "artifacts": produced,
+        "missing_or_unmapped": missing,
+    }
+
+
 def _inventory(output_dir: Path) -> list[dict[str, Any]]:
     inventory: list[dict[str, Any]] = []
     for path in sorted(output_dir.rglob("*")):
@@ -200,6 +259,9 @@ def _write_result(
     result["task_status"] = result.get("task_status") or "partial"
     if options.get("case_id"):
         result["case_id"] = options["case_id"]
+    output_contract = options.get("output_contract") or {}
+    if output_contract:
+        result["output_contract"] = output_contract
     result["uncertainties"] = _uncertainties(claims, validation)
     result["validation"] = {
         "status": validation.get("status"),
@@ -239,6 +301,7 @@ def _write_result(
         {"schema_version": SCHEMA_VERSION, "document_id": result.get("input_id"), "evidence": evidence},
     )
     write_json(output_dir / "provenance.json", provenance)
+    write_json(output_dir / "review_queue.json", {"schema_version": SCHEMA_VERSION, "review_queue": validation.get("review_queue") or []})
     write_json(
         output_dir / "validation_report.json",
         {
@@ -272,6 +335,7 @@ def _write_result(
         "evidence.json",
         "provenance.json",
         "validation_report.json",
+        "review_queue.json",
         "report.md",
         "manifest.json",
     ] + [f"nanopublications/{item['file']}" for item in export.get("generated", [])]
@@ -291,6 +355,19 @@ def _write_result(
     if report:
         rendered = report
     (output_dir / "report.md").write_text(rendered, encoding="utf-8", newline="\n")
+
+    if output_contract:
+        compliance = _apply_output_contract(output_dir, output_contract)
+        result["contract_compliance"] = compliance
+        # result.json now carries the contract record; refresh it and any copy
+        # the caller declared.
+        write_json(output_dir / "result.json", result)
+        for name, relative in (compliance.get("requested_artifacts") or {}).items():
+            if name.strip().lower().replace("-", "_") == "result":
+                target = output_dir / relative
+                if target.resolve() != (output_dir / "result.json").resolve():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes((output_dir / "result.json").read_bytes())
 
     inventory = _inventory(output_dir)
     manifest = {
@@ -314,6 +391,9 @@ def _write_result(
             "software_versions": _software_versions(),
         },
         "execution_status": result["task_status"],
+        "case_id": result.get("case_id"),
+        "output_contract": output_contract or None,
+        "contract_compliance": result.get("contract_compliance"),
         "counts": {
             "claims": len(claims),
             "evidence": len(evidence),
@@ -338,6 +418,7 @@ def run_pipeline(
     max_claims: int = 60,
     alignment_mode: str = "minimum_sufficient",
     case_id: str | None = None,
+    case_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run the complete pipeline and return the in-memory result."""
     started_at = utc_now()
@@ -346,16 +427,41 @@ def run_pipeline(
     output_dir.mkdir(parents=True, exist_ok=True)
     settings = get_settings()
     stages: list[dict[str, Any]] = []
+    metadata: dict[str, Any] = {}
+    case_info: dict[str, Any] | None = None
+    # Auto-detect a platform case.json supplied through --input.
+    if case_path is None and str(input_path).lower().endswith(".json"):
+        try:
+            raw_case = read_json(input_path)
+            if isinstance(raw_case, dict) and (
+                "case_id" in raw_case or "output_contract" in raw_case or "paper" in raw_case
+            ):
+                case_path = input_path
+        except Exception:
+            case_path = None
+    if case_path:
+        try:
+            case_info = load_case(case_path)
+            case_id = case_id or case_info.get("case_id")
+            task = task or case_info.get("task")
+            if case_info.get("metadata"):
+                metadata = {**case_info["metadata"], **(metadata or {})}
+        except CaseError as exc:
+            case_info = {"error": str(exc), "output_contract": {}, "limitations": [str(exc)]}
     options = {
         "language": language,
         "max_claims": max_claims,
         "alignment_mode": alignment_mode,
-        "source_metadata_supplied": bool(metadata_path),
+        "source_metadata_supplied": bool(metadata_path or (case_info and case_info.get("metadata"))),
         "candidate_claims_supplied": bool(candidates_path),
         "case_id": case_id,
+        "case_path": str(case_path) if case_path else None,
+        "output_contract": (case_info or {}).get("output_contract") or {},
     }
     try:
         metadata = _load_metadata(metadata_path)
+        if case_info and case_info.get("metadata"):
+            metadata = {**case_info["metadata"], **metadata}
         candidates, candidate_task = _load_candidates(candidates_path)
         task = task or candidate_task
     except Exception as exc:
@@ -401,7 +507,28 @@ def run_pipeline(
         return result
 
     try:
-        document = read_document(input_path, metadata=metadata, task=task)
+        if case_info and case_info.get("material_path"):
+            document = read_document(case_info["material_path"], metadata=metadata, task=task)
+            document["source_path"] = case_info.get("case_path")
+            document["case_material_path"] = case_info["material_path"]
+        elif case_info and case_info.get("embedded_text"):
+            document = read_document(
+                input_path,
+                metadata=metadata,
+                task=task,
+                text_override=case_info["embedded_text"],
+                source_bytes=Path(input_path).read_bytes(),
+                source_name=Path(input_path).name,
+            )
+        elif case_info:
+            raise InputError(
+                "case.json contains no readable embedded text and no resolvable material file; "
+                "content was not invented."
+            )
+        else:
+            document = read_document(input_path, metadata=metadata, task=task)
+        if case_info and case_info.get("limitations"):
+            document.setdefault("limitations", []).extend(case_info["limitations"])
         stages.append({"name": "input_reading", "status": "success", "detail": document["source_type"]})
     except InputError as exc:
         validation = {

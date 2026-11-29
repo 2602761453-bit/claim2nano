@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .util import md_escape_cell, normalize_whitespace, shorten, utc_now
+from .util import SCHEMA_VERSION, SKILL_VERSION, md_escape_cell, normalize_whitespace, shorten, utc_now
 
 LABELS = {
     "en": {
@@ -118,7 +118,7 @@ def render_report(
     lines.append(f"# {_t(language, 'title')}")
     lines.append("")
     lines.append(f"> {_t(language, 'generated')}: {utc_now()}  ")
-    lines.append(f"> Claim2Nano 1.0.0 · schema 1.0.0 · {_t(language, 'status')}: `{task_status}`")
+    lines.append(f"> Claim2Nano {SKILL_VERSION} · schema {SCHEMA_VERSION} · {_t(language, 'status')}: `{task_status}`")
     lines.append("")
 
     lines.append(f"## {_t(language, 'overview')}")

@@ -109,6 +109,28 @@ validator requires every number in the claim to appear in the selected span.
 - Repeated abstract/main-text findings keep their separate provenance; the
   duplicate marker identifies the relationship.
 
+## 8.1 V2 recursive and outcome-list decomposition
+
+V2 adds three deterministic decompositions on top of the V1 rules:
+
+1. **Recursive coordination** — `and`, `but`, `while`, `whereas`, `as well as`,
+   comma-separated findings and semicolon-separated findings are split up to three
+   levels. A coordinator is ignored when its two sides do not both contain a result
+   cue; noun-phrase coordination remains intact.
+2. **Numeric paired groups** — a construction such as
+   `both older (HR 0.75 ...) and younger (HR 0.82 ...)` becomes two claims with the
+   shared prefix and the study-level qualifier retained.
+3. **Shared-predicate outcome lists** — a construction such as
+   `remained in fully adjusted models for cardiovascular (...), respiratory (...),
+   as well as all-cause mortality (...)` becomes one claim per outcome.
+
+Chinese negative cues (`未观察到`, `未发现`, `无显著`, ...) are recognized inside
+continuous CJK text, not only at Latin word boundaries. Chinese numeric/comparative
+sentences are also promoted as quantitative candidates.
+
+These rules improve recall but remain heuristics. Unusual syntax may still require
+human review; V2 prefers awkward but explicit wording over silent omission.
+
 ## 9. Worked example
 
 Source:

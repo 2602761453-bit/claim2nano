@@ -6,7 +6,14 @@ from pathlib import Path
 import pymupdf
 
 from claim2nano.claim_decomposer import decompose_document
-from claim2nano.claim_normalizer import atomicity_score, build_claim, split_compound_sentence
+from claim2nano.claim_normalizer import (
+    atomicity_score,
+    build_claim,
+    has_negative_cue,
+    split_compound_sentence,
+    split_outcome_lists,
+    split_paired_groups,
+)
 from claim2nano.config import get_settings
 from claim2nano.document_reader import read_document
 from claim2nano.evidence_aligner import align_claim
@@ -207,6 +214,50 @@ def test_negative_and_quantitative_claims(tmp_path: Path) -> None:
     assert claim_q["unit"] == "%"
     assert claim_q["subject"] == "Treatment X"
     assert claim_q["object"] == "biomass"
+
+
+def test_recursive_three_findings_are_split() -> None:
+    settings = get_settings()
+    sentence = (
+        "Treatment A increased removal efficiency, reduced energy consumption, "
+        "and lowered operating cost under the tested conditions."
+    )
+    parts = split_compound_sentence(sentence, settings)
+    assert len(parts) >= 3
+    assert all("under the tested conditions" in part for part in parts)
+
+
+def test_paired_numeric_groups_are_split() -> None:
+    sentence = (
+        "PA was associated with lower all-cause mortality in both older "
+        "(HR 0.75 (95% CI 0.67–0.84)) and younger individuals "
+        "(HR 0.82 (95% CI 0.72–0.92)) (crude models)."
+    )
+    parts = split_paired_groups(sentence)
+    assert len(parts) == 2
+    assert all("PA was associated with lower all-cause mortality" in part for part in parts)
+    assert any("older" in part for part in parts)
+    assert any("younger" in part for part in parts)
+    assert all("in crude models" in part for part in parts)
+
+
+def test_shared_predicate_outcome_list_is_split() -> None:
+    sentence = (
+        "A separate protective effect of PA remained in fully adjusted models for "
+        "cardiovascular (HR 0.78 (95% CI 0.66–0.92)) and respiratory "
+        "(HR 0.45 (95% CI 0.32–0.63)) mortality, as well as all-cause mortality "
+        "in the older age group (HR 0.74, 95%CI 0.66–0.83)."
+    )
+    parts = split_outcome_lists(sentence)
+    assert len(parts) >= 3
+    assert any("cardiovascular" in part for part in parts)
+    assert any("respiratory" in part for part in parts)
+    assert any("all-cause" in part for part in parts)
+
+
+def test_chinese_negative_cue_matches_inside_cjk_text() -> None:
+    assert has_negative_cue("研究未观察到材料 A 对斑马鱼胚胎的显著急性毒性。")
+    assert has_negative_cue("两组之间无显著差异。")
 
 
 def test_unique_claim_ids_for_duplicate_candidates(tmp_path: Path) -> None:

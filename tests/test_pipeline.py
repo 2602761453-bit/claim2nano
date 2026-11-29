@@ -100,3 +100,46 @@ def test_cli_run_and_strict(tmp_path: Path) -> None:
     )
     assert exit_code == 0
     assert (output / "result.json").exists()
+
+
+def test_platform_case_preserves_case_id_and_contract(tmp_path: Path) -> None:
+    case_dir = tmp_path / "case"
+    case_dir.mkdir()
+    (case_dir / "paper.md").write_text(
+        "## Results\n\nTreatment A increased removal efficiency by 18% under the tested conditions.",
+        encoding="utf-8",
+    )
+    (case_dir / "task.md").write_text("Extract atomic treatment claims with evidence.", encoding="utf-8")
+    case_path = case_dir / "case.json"
+    case_path.write_text(
+        json.dumps(
+            {
+                "case_id": "case-v2-contract",
+                "task": "Extract atomic treatment claims with evidence.",
+                "paper": {
+                    "title": "Contract fixture",
+                    "authors": ["A. Author"],
+                    "year": 2026,
+                    "materials_file": "paper.md",
+                },
+                "output_contract": {
+                    "result": {"path": "contract/result.json"},
+                    "claims": {"path": "contract/claims.json"},
+                    "report": {"path": "report.md"},
+                },
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "out"
+    result = run_pipeline(case_path, output, case_path=case_path, max_claims=10)
+    assert result["case_id"] == "case-v2-contract"
+    assert result["output_contract"]["result"]["path"] == "contract/result.json"
+    assert result["contract_compliance"]["status"] == "complete"
+    assert (output / "contract" / "result.json").exists()
+    assert (output / "contract" / "claims.json").exists()
+    assert (output / "report.md").exists()
+    stored = json.loads((output / "contract" / "result.json").read_text(encoding="utf-8"))
+    assert stored["case_id"] == "case-v2-contract"
+    assert stored["contract_compliance"]["status"] == "complete"

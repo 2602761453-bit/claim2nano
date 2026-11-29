@@ -1,11 +1,11 @@
 {
   "dataset_id": "claim2nano-local-benchmark-v1",
   "label": "LOCAL development benchmark only; not the official three cases, not an official baseline, and not official answers.",
-  "generated_at": "2026-11-29T13:33:16Z",
+  "generated_at": "2026-11-29T17:19:55Z",
   "environment": {
     "python": "3.14.7",
     "platform": "win32",
-    "rdflib": "8.0.0a0",
+    "rdflib": "7.6.0",
     "pymupdf": "2.2"
   },
   "fixtures": {
@@ -50,41 +50,41 @@
       "evidence_recall": 0.1333,
       "claim_evidence_consistency": 1.0,
       "evidence_localization_accuracy": 1.0,
-      "mean_atomicity_score": 0.135,
-      "mean_confidence": 0.8077,
+      "mean_atomicity_score": 0.325,
+      "mean_confidence": 0.8363,
       "provenance_completeness": 0.6675,
       "mean_evidence_span_chars": 745.5,
-      "nanopublications_valid": 0,
-      "nanopublications_total": 0,
-      "rdf_serialization_validity": 0.0,
-      "validation_warnings": 7,
+      "nanopublications_valid": 2,
+      "nanopublications_total": 2,
+      "rdf_serialization_validity": 1.0,
+      "validation_warnings": 9,
       "review_queue_items": 4,
-      "total_processing_seconds": 1.832,
-      "mean_processing_seconds": 0.458,
+      "total_processing_seconds": 1.996,
+      "mean_processing_seconds": 0.499,
       "human_correction_time": "not_evaluated"
     },
     "claim2nano_heuristic": {
-      "predicted_claims": 19,
+      "predicted_claims": 29,
       "gold_claims": 30,
-      "matched_gold_claims": 15,
-      "atomic_claim_precision": 0.7895,
-      "atomic_claim_recall": 0.5,
-      "claim_completeness": 0.5,
+      "matched_gold_claims": 27,
+      "atomic_claim_precision": 0.931,
+      "atomic_claim_recall": 0.9,
+      "claim_completeness": 0.9,
       "evidence_precision": 1.0,
-      "evidence_recall": 0.5,
-      "claim_evidence_consistency": 0.9333,
+      "evidence_recall": 0.9,
+      "claim_evidence_consistency": 1.0,
       "evidence_localization_accuracy": 1.0,
-      "mean_atomicity_score": 0.9011,
-      "mean_confidence": 0.8611,
+      "mean_atomicity_score": 0.9807,
+      "mean_confidence": 0.9105,
       "provenance_completeness": 0.6675,
-      "mean_evidence_span_chars": 152.7,
-      "nanopublications_valid": 18,
-      "nanopublications_total": 18,
+      "mean_evidence_span_chars": 146.7,
+      "nanopublications_valid": 29,
+      "nanopublications_total": 29,
       "rdf_serialization_validity": 1.0,
-      "validation_warnings": 15,
+      "validation_warnings": 17,
       "review_queue_items": 7,
-      "total_processing_seconds": 1.446,
-      "mean_processing_seconds": 0.361,
+      "total_processing_seconds": 1.924,
+      "mean_processing_seconds": 0.481,
       "human_correction_time": "not_evaluated"
     },
     "claim2nano_oracle_text_upper_bound": {
@@ -96,19 +96,19 @@
       "claim_completeness": 1.0,
       "evidence_precision": 0.9667,
       "evidence_recall": 0.9667,
-      "claim_evidence_consistency": 0.8,
+      "claim_evidence_consistency": 0.9333,
       "evidence_localization_accuracy": 1.0,
-      "mean_atomicity_score": 0.954,
-      "mean_confidence": 0.8121,
+      "mean_atomicity_score": 0.992,
+      "mean_confidence": 0.8826,
       "provenance_completeness": 0.6675,
       "mean_evidence_span_chars": 143.1,
-      "nanopublications_valid": 23,
-      "nanopublications_total": 23,
+      "nanopublications_valid": 27,
+      "nanopublications_total": 27,
       "rdf_serialization_validity": 1.0,
-      "validation_warnings": 38,
-      "review_queue_items": 13,
-      "total_processing_seconds": 1.635,
-      "mean_processing_seconds": 0.409,
+      "validation_warnings": 23,
+      "review_queue_items": 9,
+      "total_processing_seconds": 1.738,
+      "mean_processing_seconds": 0.434,
       "human_correction_time": "not_evaluated"
     }
   },
@@ -149,7 +149,7 @@
     "The paragraph baseline is a local strawman for a general summarizer, not the platform's official baseline.",
     "Metrics use lexical matching and span overlap; they are reproducible but not a substitute for expert adjudication."
   ],
-  "total_benchmark_seconds": 5.151,
+  "total_benchmark_seconds": 6.068,
   "per_source": [
     {
       "source_id": "resnet",
@@ -159,7 +159,7 @@
       "claims": 1,
       "evidence": 1,
       "nanopublications": 0,
-      "duration_seconds": 1.478
+      "duration_seconds": 1.603
     },
     {
       "source_id": "husk",
@@ -169,57 +169,57 @@
       "claims": 1,
       "evidence": 1,
       "nanopublications": 0,
-      "duration_seconds": 0.129
+      "duration_seconds": 0.109
     },
     {
       "source_id": "zh-synthetic",
       "mode": "paragraph_baseline",
       "task_status": "partial",
-      "validation_status": "invalid",
+      "validation_status": "needs_human_review",
       "claims": 1,
       "evidence": 1,
-      "nanopublications": 0,
-      "duration_seconds": 0.115
+      "nanopublications": 1,
+      "duration_seconds": 0.146
     },
     {
       "source_id": "edge-synthetic",
       "mode": "paragraph_baseline",
       "task_status": "partial",
-      "validation_status": "invalid",
+      "validation_status": "needs_human_review",
       "claims": 1,
       "evidence": 1,
-      "nanopublications": 0,
-      "duration_seconds": 0.11
+      "nanopublications": 1,
+      "duration_seconds": 0.138
     },
     {
       "source_id": "resnet",
       "mode": "claim2nano_heuristic",
       "task_status": "success",
       "validation_status": "valid",
-      "claims": 6,
-      "evidence": 6,
-      "nanopublications": 6,
-      "duration_seconds": 0.47
+      "claims": 8,
+      "evidence": 8,
+      "nanopublications": 8,
+      "duration_seconds": 0.624
     },
     {
       "source_id": "husk",
       "mode": "claim2nano_heuristic",
       "task_status": "partial",
-      "validation_status": "invalid",
-      "claims": 7,
-      "evidence": 7,
-      "nanopublications": 6,
-      "duration_seconds": 0.455
+      "validation_status": "needs_human_review",
+      "claims": 9,
+      "evidence": 9,
+      "nanopublications": 9,
+      "duration_seconds": 0.515
     },
     {
       "source_id": "zh-synthetic",
       "mode": "claim2nano_heuristic",
-      "task_status": "success",
-      "validation_status": "valid_with_warnings",
-      "claims": 2,
-      "evidence": 2,
-      "nanopublications": 2,
-      "duration_seconds": 0.217
+      "task_status": "partial",
+      "validation_status": "needs_human_review",
+      "claims": 8,
+      "evidence": 8,
+      "nanopublications": 8,
+      "duration_seconds": 0.483
     },
     {
       "source_id": "edge-synthetic",
@@ -229,27 +229,27 @@
       "claims": 4,
       "evidence": 4,
       "nanopublications": 4,
-      "duration_seconds": 0.304
+      "duration_seconds": 0.302
     },
     {
       "source_id": "resnet",
       "mode": "claim2nano_oracle_text_upper_bound",
-      "task_status": "partial",
-      "validation_status": "invalid",
+      "task_status": "success",
+      "validation_status": "valid",
       "claims": 8,
       "evidence": 8,
-      "nanopublications": 6,
-      "duration_seconds": 0.425
+      "nanopublications": 8,
+      "duration_seconds": 0.514
     },
     {
       "source_id": "husk",
       "mode": "claim2nano_oracle_text_upper_bound",
       "task_status": "partial",
-      "validation_status": "invalid",
+      "validation_status": "needs_human_review",
       "claims": 8,
       "evidence": 8,
-      "nanopublications": 6,
-      "duration_seconds": 0.46
+      "nanopublications": 8,
+      "duration_seconds": 0.449
     },
     {
       "source_id": "zh-synthetic",
@@ -259,7 +259,7 @@
       "claims": 8,
       "evidence": 8,
       "nanopublications": 7,
-      "duration_seconds": 0.436
+      "duration_seconds": 0.419
     },
     {
       "source_id": "edge-synthetic",
@@ -269,7 +269,7 @@
       "claims": 6,
       "evidence": 6,
       "nanopublications": 4,
-      "duration_seconds": 0.314
+      "duration_seconds": 0.356
     }
   ]
 }

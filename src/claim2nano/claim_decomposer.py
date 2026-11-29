@@ -15,9 +15,11 @@ from .claim_normalizer import (
     CAUSAL_CUES,
     CORRELATION_CUES,
     METHOD_CUES,
-    NEGATIVE_CUES,
     _has_result_cue,
+    has_negative_cue,
     split_compound_sentence,
+    split_outcome_lists,
+    split_paired_groups,
 )
 from .config import Settings
 from .util import content_tokens, normalize_whitespace, token_recall
@@ -29,7 +31,7 @@ LOW_VALUE_PATTERNS = [
     r"(?i)^(?:received|accepted|published|citation):",
     r"(?i)^(?:figure|fig\.?|table)\s+\d+",
     r"(?i)^(?:\d+\s+)?(?:references?|bibliography)$",
-    r"(?i)^(?:this|these|our) results? (?:show|shows|suggest|suggests|indicate|indicates|won)\b",
+    r"(?i)^(?:this|these|our) results? (?:show|shows|suggest|suggests|indicate|indicates)\b",
 ]
 
 
@@ -43,11 +45,11 @@ def _sentence_score(sentence: dict[str, Any], task: str | None) -> float:
         score += 1.2
     if CORRELATION_CUES.search(text):
         score += 0.9
-    if NEGATIVE_CUES.search(text):
+    if has_negative_cue(text):
         score += 1.0
     if re.search(r"\d", text):
         score += 0.8
-    if re.search(r"(?i)\b(compared with|compared to|higher|lower|greater|than|versus|vs\.)\b", text):
+    if re.search(r"(?i)\b(compared with|compared to|higher|lower|greater|than|versus|vs\.)\b|(?:高于|低于|优于|相比)", text):
         score += 0.5
     if re.search(r"(?i)\b(abstract|summary)\b", section):
         score += 1.4
@@ -112,7 +114,14 @@ def decompose_document(
     candidates: list[dict[str, Any]] = []
     seen: set[str] = set()
     for score, sentence in scored:
-        parts = split_compound_sentence(sentence["text"], settings)
+        outcomes = split_outcome_lists(sentence["text"])
+        if outcomes:
+            parts = outcomes
+        else:
+            parts = split_compound_sentence(sentence["text"], settings)
+            paired = split_paired_groups(sentence["text"])
+            if paired and len(parts) == 1:
+                parts.extend(paired)
         if not parts:
             continue
         for part in parts:

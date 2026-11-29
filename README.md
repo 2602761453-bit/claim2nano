@@ -1,4 +1,4 @@
-# Claim2Nano
+# Claim2Nano V2
 
 **Evidence-grounded scientific claim decomposition and Nanopublication generation — an Agent Skill.**
 
@@ -38,7 +38,7 @@ per section. Claim2Nano enforces:
 | Input identification | Markdown, text, JSON, PDF, DOI/PMID identifier, supplied metadata |
 | Claim decomposition | Agent candidates plus deterministic fallback; compound-sentence splitting that preserves conditions |
 | SPO extraction | Subject, predicate, object, relation direction, conditions, population, value/unit, polarity, modality |
-| Controlled vocabulary | 13 claim types, 19 relation types, English and Chinese synonyms |
+| Controlled vocabulary | 13 claim types, 21 relation types, English and Chinese synonyms |
 | Evidence alignment | Exact/normalized quote location, minimum sentence-window selection, char offsets, page/section, PDF bbox |
 | Evidence relationships | `direct_support`, `indirect_support`, `contradicts`, `contextual`, `insufficient` |
 | Provenance | Field-level status (`verified`, `user_supplied`, `inferred_from_document`, `missing`, `invalid`), completeness score, source/quote checksums |
@@ -104,6 +104,13 @@ python scripts/run_claim2nano.py demo --output examples/demo_output
 Or with explicit files:
 
 ```bash
+# Platform case.json: preserves case_id and output_contract
+python scripts/run_claim2nano.py run \
+  --input /input/case.json \
+  --output /app/output \
+  --language en
+
+# Explicit files
 python scripts/run_claim2nano.py run \
   --input examples/demo_paper.md \
   --metadata examples/demo_metadata.json \
@@ -171,7 +178,7 @@ provided.
 
 ## Output model
 
-`result.json` follows `schemas/result.schema.json` (schema version `1.0.0`). Every claim
+`result.json` follows `schemas/result.schema.json` (schema version `1.1.0`). Every claim
 records:
 
 - claim id, text, type, subject, predicate, object, relation;
@@ -213,15 +220,13 @@ python -m pytest -q
 Actual development run (2026-11-29, Python 3.14.7, pytest 9.2.0, RDFLib 8.0.0a0):
 
 ```text
-36 passed, 48 warnings in 4.84s
+41 passed, 185 warnings in 4.29s
 ```
 
-The 48 warnings are RDFLib's internal `ConjunctiveGraph` deprecation notices; no test was
-skipped or failed. The test suite covers text/JSON/PDF reading, offset preservation,
+The 185 warnings are RDFLib 8 deprecation notices; no test was skipped or failed. The test suite covers text/JSON/PDF reading, offset preservation,
 compound splitting, causal vs correlational classification, Chinese examples, exact
 evidence reduction, quantitative conflicts, missing metadata, duplicates,
-contradictions, TriG structure, CLI, end-to-end output, schema validation and all 24
-reusable examples.
+contradictions, recursive/paired/outcome-list decomposition, case contract passthrough, TriG structure, CLI, end-to-end output, schema validation and all 24 reusable examples.
 
 ## Local benchmark
 
@@ -231,23 +236,23 @@ synthetic Chinese and edge-case documents, 30 gold claims, and three conditions.
 
 | Metric | Paragraph baseline | Claim2Nano heuristic | Oracle-text diagnostic |
 |---|---:|---:|---:|
-| Atomic claim precision | 1.000 | 0.790 | 1.000 |
-| Atomic claim recall | 0.133 | 0.500 | 1.000 |
+| Atomic claim precision | 1.000 | 0.931 | 1.000 |
+| Atomic claim recall | 0.133 | 0.900 | 1.000 |
 | Evidence precision | 1.000 | 1.000 | 0.967 |
-| Evidence recall | 0.133 | 0.500 | 0.967 |
-| Claim-evidence consistency | 1.000 | 0.933 | 0.800 |
+| Evidence recall | 0.133 | 0.900 | 0.967 |
+| Claim-evidence consistency | 1.000 | 1.000 | 0.933 |
 | Evidence localization | 1.000 | 1.000 | 1.000 |
-| Mean atomicity | 0.135 | 0.901 | 0.954 |
-| RDF validity | 0.000 | 1.000 | 1.000 |
-| Mean evidence span (chars) | 745.5 | 152.7 | 143.1 |
-| Mean processing seconds/doc | 0.458 | 0.361 | 0.409 |
+| Mean atomicity | 0.325 | 0.981 | 0.992 |
+| RDF validity | 1.000 | 1.000 | 1.000 |
+| Mean evidence span (chars) | 745.5 | 146.7 | 143.1 |
+| Mean processing seconds/doc | 0.499 | 0.481 | 0.434 |
 
 The paragraph baseline is a local strawman, not the platform's official baseline. The
 oracle-text condition is a diagnostic upper bound for alignment/export, not an
 independent decomposition comparison. Duplicate and contradiction detection each
 scored precision 1.0 and recall 1.0 on their synthetic edge-case pair; unsupported-claim
 detection flagged the deliberately absent claim as invalid. Official cases and human
-correction time are **not evaluated**.
+correction time are **not evaluated**. V2 improved the local heuristic from 0.790/0.500 to 0.931/0.900 (precision/recall) while keeping RDF validity at 1.000. See [`docs/V1_V2_COMPARISON.md`](docs/V1_V2_COMPARISON.md).
 
 Reproduce:
 

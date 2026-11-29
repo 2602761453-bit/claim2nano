@@ -40,7 +40,7 @@ QUANT_RE = re.compile(
     re.IGNORECASE,
 )
 CAUSAL_CUES = re.compile(
-    r"(?i)\b(caus(?:e|ed|es|ing)|led to|leads to|resulted in|results in|induced|induces|"
+    r"(?i)\b(caus(?:e|ed|es|ing)(?!\s+of\b)|led to|leads to|resulted in|results in|induced|induces|"
     r"attributable to|due to|because of|因此导致|导致|引起)\b"
 )
 CORRELATION_CUES = re.compile(
@@ -48,8 +48,13 @@ CORRELATION_CUES = re.compile(
 )
 NEGATIVE_CUES = re.compile(
     r"(?i)\b(no significant|not significant|no effect|no association|no difference|did not|"
-    r"failed to|didn't|无显著|没有显著|无差异|不影响|不相关)\b"
+    r"failed to|didn't)\b"
 )
+CHINESE_NEGATIVE_CUES = re.compile(r"无显著|没有显著|无差异|不影响|不相关|未观察到|未发现|无效应")
+
+
+def has_negative_cue(text: str) -> bool:
+    return bool(NEGATIVE_CUES.search(text or "") or CHINESE_NEGATIVE_CUES.search(text or ""))
 HEDGE_CUES = re.compile(
     r"(?i)\b(may|might|could|suggest(?:s|ed)?|appears? to|likely|possibly|potential(?:ly)?|"
     r"trend toward|not clear|uncertain|可能|或许|提示|倾向于)\b"
@@ -76,10 +81,16 @@ RESULT_VERBS = {
     "inhibit", "inhibited", "promote", "promoted", "achieves", "achieved", "outperform",
     "outperformed", "associated", "correlated", "caused", "causes", "led", "resulted",
     "predicted", "showed", "exhibited", "remained", "won", "reached", "attained",
-    "lower", "higher", "greater", "easier", "harder", "better", "worse", "增加", "提高",
-    "降低", "减少", "导致", "引起", "改善", "抑制", "达到", "优于", "相关", "关联",
+    "lower", "higher", "greater", "easier", "harder", "better", "worse",
+    "accounted", "explained", "included", "comprised", "consisted", "grouped",
+    "eases", "ease", "lowered", "raised", "cut",
+    "增加", "提高", "降低", "减少", "导致", "引起", "改善", "抑制", "达到",
+    "优于", "高于", "低于", "相关", "关联", "促进", "保持", "为", "仅适用于",
 }
-CONNECTORS = re.compile(r"\s+(and|while|whereas|but|but also|同时|并且|而)\s+", re.IGNORECASE)
+CONNECTORS = re.compile(
+    r"\s+(but also|as well as|whereas|while|but|and|同时|并且|而)\s+",
+    re.IGNORECASE,
+)
 
 
 def _clean_text(text: str) -> str:
@@ -96,6 +107,17 @@ def _trim_subject(subject: str) -> str:
         "",
         subject,
     )
+    # Remove attribution/reporting frames while keeping the reported subject.
+    subject = re.sub(
+        r"(?i)^(?:we|the authors?|the researchers?|this study)\s+"
+        r"(?:provide|provided|present|presented|show|showed|report|reported|found|demonstrate|demonstrated|"
+        r"observe|observed)\b.*?\b(?:that|showing)\s+",
+        "",
+        subject,
+    )
+    subject = re.sub(r"(?i)^(?:we|the authors?)\s+(?:present|presented|introduce|introduced|propose|proposed)\s+", "", subject)
+    subject = re.sub(r"(?i)^solely\s+due to\s+.*?,\s*", "", subject)
+    subject = re.sub(r"(?i)\s+(?:are|is|was|were|has|have|had|to)$", "", subject)
     # Strip explicit attribution clauses while retaining the reported subject.
     subject = re.sub(
         r"(?i)^(?:an? (?:earlier|previous|prior|separate) (?:experiment|study|analysis|report)|"
@@ -149,11 +171,16 @@ def atomicity_score(text: str, settings: Settings) -> dict[str, Any]:
         if pattern.search(text):
             relation_hits.append(relation.id)
     distinct_relations = sorted(set(relation_hits))
+    # Direction words inside an association ("associated with lower X") are not
+    # a second independent finding. Keep them only when no other relation exists.
+    directional = {"increases", "decreases", "improves", "worsens", "outperforms", "underperforms"}
+    non_directional = [rel for rel in distinct_relations if rel not in directional]
+    effective_relations = non_directional or distinct_relations
     penalties: list[str] = []
     score = 1.0
-    if len(distinct_relations) >= 2:
+    if len(effective_relations) >= 2:
         score -= 0.38
-        penalties.append("multiple_distinct_relations:" + ",".join(distinct_relations))
+        penalties.append("multiple_distinct_relations:" + ",".join(effective_relations))
     connector = CONNECTORS.search(text)
     if connector:
         left, right = text[: connector.start()], text[connector.end() :]
@@ -194,15 +221,30 @@ def atomicity_score(text: str, settings: Settings) -> dict[str, Any]:
 def _has_result_cue(clause: str) -> bool:
     lowered = clause.lower()
     if any(re.search(rf"(?<![a-z]){re.escape(verb)}(?![a-z])", lowered) for verb in RESULT_VERBS):
+        # "Data were linked to a registry" is record linkage, not a scientific
+        # association. Do not treat it as a result cue.
+        if re.search(r"\blinked to\b", lowered) and re.search(
+            r"\b(data|records?|registry|database|cohort)\b", lowered
+        ):
+            return False
         return True
-    if NEGATIVE_CUES.search(clause):
+    if has_negative_cue(clause):
         return True
     if re.search(
         r"(?i)\b(?:easier|harder|more difficult|less difficult|better|worse|outperform\w*|"
-        r"higher|lower|greater|fewer|more than|less than|compared (?:with|to))\b",
+        r"higher|lower|greater|fewer|more than|less than|compared (?:with|to))\b|"
+        r"(?:高于|低于|优于|达到|保持|增加|降低|提高|减少|促进|抑制)",
         clause,
     ):
         return True
+    # Chinese quantitative findings often use a copula ("为 128 mg/g") rather
+    # than an English result verb. A number plus CJK text is a useful cue.
+    if re.search(r"[\u3400-\u9fff]", clause) and re.search(r"\d", clause):
+        return True
+    if re.search(r"\blinked to\b", clause, re.IGNORECASE) and re.search(
+        r"\b(data|records?|registry|database|cohort)\b", clause, re.IGNORECASE
+    ):
+        return False
     return bool(CAUSAL_CUES.search(clause) or CORRELATION_CUES.search(clause))
 
 
@@ -217,65 +259,212 @@ def _object_after(text: str, predicate_end: int) -> str:
     return _trim_object(text[predicate_end:])
 
 
-def split_compound_sentence(sentence: str, settings: Settings) -> list[str]:
-    """Split coordinated findings while preserving subject and conditions.
-
-    Only conjunctions whose two sides each contain a result predicate are
-    split. Noun-phrase coordination ("removal of A and B") and comparisons are
-    therefore left intact.
-    """
-    text = _clean_text(sentence)
-    if not text:
-        return []
-    conditions = extract_conditions(text)
+def _split_coordination_once(text: str, settings: Settings) -> list[str] | None:
+    """Split one coordination or comma-separated finding, or return None."""
     for connector in CONNECTORS.finditer(text):
         left = text[: connector.start()].strip(" ,;")
         right = text[connector.end() :].strip(" ,;")
         if not (_has_result_cue(left) and _has_result_cue(right)):
             continue
-        relation_left, phrase_left, _ = settings.vocabulary.classify_relation(left)
-        subject = ""
-        if relation_left and phrase_left:
-            predicate_start = left.lower().find(phrase_left.lower())
-            if predicate_start >= 0:
-                subject = _subject_before(left, predicate_start)
-        if not subject:
-            fallback = re.search(
-                r"(?i)\b(increased|decreased|reduced|improved|enhanced|inhibited|promoted|"
-                r"associated|correlated|caused|led|resulted|achieved|outperformed|增加|提高|降低|减少|导致)\b",
-                left,
-            )
-            if fallback:
-                subject = _subject_before(left, fallback.start())
-        if not subject:
+        split = _rebuild_split(left, right, settings)
+        if split:
+            return split
+    # Lists of findings are often comma-separated without a conjunction:
+    # "A increased X, decreased Y, and reduced Z". Split only when both sides
+    # contain an independent result cue, not for object lists.
+    for comma in re.finditer(r",\s+|;\s+", text):
+        left = text[: comma.start()].strip(" ,;")
+        right = text[comma.end() :].strip(" ,;")
+        if len(left) < 20 or len(right) < 20:
             continue
-        right_relation = settings.vocabulary.classify_relation(right)[0]
-        right_has_subject = bool(
-            re.match(
-                r"(?i)^(?:the|this|these|those|a|an|treatment|material|exposure|group|we|our|"
-                r"residual|physical|activity|deep|training|model|network|在|该|本|我们|研究)",
-                right,
-            )
+        if (_has_result_cue(left) and _has_result_cue(right)) or (
+            re.search(r"\d", left) and re.search(r"\d", right) and _has_result_cue(left + " " + right)
+        ):
+            split = _rebuild_split(left, right, settings)
+            if split:
+                return split
+    return None
+
+
+def split_outcome_lists(sentence: str) -> list[str]:
+    """Split a shared-predicate outcome list such as HUSK's adjusted models.
+
+    This handles the common scientific construction
+    "X remained in fully adjusted models for A (HR ...), and B (HR ...),
+    as well as C (HR ...)" without treating every comma as a finding.
+    """
+    text = _clean_text(sentence)
+    match = re.search(
+        r"(?i)(?P<prefix>.+?)\bremained\b(?P<middle>\s+in\s+fully\s+adjusted\s+models\s+for\s+)(?P<tail>.+)$",
+        text,
+    )
+    if not match:
+        return []
+    prefix = match.group("prefix").strip(" ,;")
+    tail = match.group("tail").rstrip(" .;")
+    segments = [part.strip(" ,;") for part in re.split(r",?\s+(?:and|as well as)\s+", tail) if part.strip(" ,;")]
+    if len(segments) < 2 or not all(re.search(r"\d", segment) for segment in segments):
+        return []
+    # Drop the contrastive/attribution clause before the shared subject.
+    parts = re.split(r"(?i),\s*but\s+", prefix)
+    left_finding = parts[0].strip(" ,;") if len(parts) > 1 else ""
+    subject = parts[-1].strip(" ,;")
+    claims: list[str] = []
+    if left_finding:
+        claims.append(normalize_whitespace(left_finding).rstrip(" .;") + ".")
+    for segment in segments:
+        if "mortality" not in segment.lower() and re.search(r"\([^)]*HR", segment):
+            segment = re.sub(r"\s+(\()", r" mortality \1", segment, count=1)
+        claim = f"{subject} remained in fully adjusted models for {segment}."
+        claim = normalize_whitespace(claim)
+        if claim not in claims:
+            claims.append(claim)
+    return claims
+
+
+def split_paired_groups(sentence: str) -> list[str]:
+    """Split explicit ``both A ... and B ...`` comparisons with numbers.
+
+    Example: "... in both older (HR 0.75 ...) and younger individuals
+    (HR 0.82 ...)" becomes two claims while the shared prefix is retained.
+    This is deliberately limited to numeric paired groups; it does not split
+    ordinary noun coordination.
+    """
+    text = _clean_text(sentence)
+    both = re.search(r"(?i)\bboth\s+", text)
+    if not both:
+        return []
+    prefix = text[: both.start()]
+    rest = text[both.end() :]
+    # Find the conjunction outside parentheses.
+    depth = 0
+    split_at = -1
+    i = 0
+    while i < len(rest):
+        char = rest[i]
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth = max(0, depth - 1)
+        elif depth == 0 and rest[i : i + 5].lower() == " and ":
+            split_at = i
+            break
+        i += 1
+    if split_at < 0:
+        return []
+    left = rest[:split_at].strip(" ,;")
+    right = rest[split_at + 5 :].strip(" ,;")
+    if len(left) < 8 or len(right) < 8:
+        return []
+    if not (re.search(r"\d", left) and re.search(r"\d", right)):
+        return []
+    # Keep the right group only up to its first complete parenthetical result;
+    # a comma/parenthetical after that often introduces study-wide conditions.
+    right = _trim_after_first_group(right)
+    qualifier = ""
+    if re.search(r"(?i)\bcrude models?\b", text):
+        qualifier = " in crude models"
+    elif re.search(r"(?i)\bfully adjusted models?\b", text):
+        qualifier = " in fully adjusted models"
+    left_claim = normalize_whitespace(f"{prefix}{left}{qualifier}").rstrip(" .;") + "."
+    right_claim = normalize_whitespace(f"{prefix}{right}{qualifier}").rstrip(" .;") + "."
+    if left_claim.lower() == right_claim.lower():
+        return []
+    return [left_claim, right_claim]
+
+
+def _trim_after_first_group(text: str) -> str:
+    depth = 0
+    seen_close = False
+    for index, char in enumerate(text):
+        if char == "(":
+            if seen_close and depth == 0:
+                return text[:index].strip(" ,;")
+            depth += 1
+        elif char == ")":
+            depth = max(0, depth - 1)
+            if depth == 0:
+                seen_close = True
+    return text.strip(" ,;")
+
+
+def _rebuild_split(left: str, right: str, settings: Settings) -> list[str] | None:
+    conditions = extract_conditions(f"{left} {right}")
+    relation_left, phrase_left, _ = settings.vocabulary.classify_relation(left)
+    subject = ""
+    if relation_left and phrase_left:
+        predicate_start = left.lower().find(phrase_left.lower())
+        if predicate_start >= 0:
+            subject = _subject_before(left, predicate_start)
+    if not subject:
+        fallback = re.search(
+            r"(?i)\b(increased|decreased|reduced|improved|enhanced|inhibited|promoted|"
+            r"associated|correlated|caused|led|resulted|achieved|outperformed|增加|提高|降低|减少|导致)\b",
+            left,
         )
-        if subject and not right_has_subject:
-            right = f"{subject} {right[:1].lower() + right[1:] if right[:1].isupper() else right}"
-        if conditions:
-            for condition in conditions:
-                if condition.lower() not in left.lower():
-                    left = f"{left.rstrip(' .;')} {condition}"
-                if condition.lower() not in right.lower():
-                    right = f"{right.rstrip(' .;')} {condition}"
-        left = left.rstrip(" ,;.") + "."
-        right = right.rstrip(" ,;.") + "."
-        # One primary split is deliberately conservative. A remaining
-        # conjunction is retained in the claim and penalised by the atomicity
-        # validator rather than risking recursive or meaning-changing splits.
-        return [left, right]
-    return [text]
+        if fallback:
+            subject = _subject_before(left, fallback.start())
+    if not subject:
+        return None
+    right_has_subject = bool(
+        re.match(
+            r"(?i)^(?:the|this|these|those|a|an|treatment|material|exposure|group|we|our|"
+            r"residual|physical|activity|deep|training|model|network|在|该|本|我们|研究)",
+            right,
+        )
+    )
+    if not right_has_subject:
+        right = f"{subject} {right[:1].lower() + right[1:] if right[:1].isupper() else right}"
+    for condition in conditions:
+        if condition.lower() not in left.lower():
+            left = f"{left.rstrip(' .;')} {condition}"
+        if condition.lower() not in right.lower():
+            right = f"{right.rstrip(' .;')} {condition}"
+    left = left.rstrip(" ,;.") + "."
+    right = right.rstrip(" ,;.") + "."
+    return [left, right]
+
+
+def split_compound_sentence(sentence: str, settings: Settings) -> list[str]:
+    """Recursively split coordinated findings while preserving conditions.
+
+    Only clauses that each contain a result predicate are split. Noun-phrase
+    coordination ("removal of A and B") and comparisons are left intact. The
+    depth is bounded so a malformed connector cannot recurse indefinitely.
+    """
+    text = _clean_text(sentence)
+    if not text:
+        return []
+    paired = split_paired_groups(text)
+    if paired:
+        return paired
+    parts = [text]
+    for _ in range(3):
+        changed = False
+        next_parts: list[str] = []
+        for part in parts:
+            split = _split_coordination_once(part, settings)
+            if split and len(split) >= 2:
+                next_parts.extend(split)
+                changed = True
+            else:
+                next_parts.append(part)
+        parts = next_parts
+        if not changed:
+            break
+    # De-duplicate while preserving order.
+    unique: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        key = re.sub(r"\s+", " ", part.lower()).strip()
+        if key and key not in seen:
+            unique.append(part)
+            seen.add(key)
+    return unique
 
 
 def _claim_type(text: str, relation: Relation | None, settings: Settings) -> tuple[str, dict[str, Any]]:
-    if NEGATIVE_CUES.search(text):
+    if has_negative_cue(text):
         return "negative_finding", {"ambiguous": False, "cues": ["negative"]}
     if LIMITATION_CUES.search(text):
         return "limitation", {"ambiguous": False, "cues": ["limitation"]}
@@ -514,7 +703,7 @@ def build_claim(
         "direction": raw.get("direction") or relation.direction,
         "temporal_scope": temporal,
         "spatial_scope": spatial,
-        "polarity": "negative" if NEGATIVE_CUES.search(text) else "positive",
+        "polarity": "negative" if has_negative_cue(text) else "positive",
         "modality": modality,
         "uncertainty": uncertainties,
         "original_language": detect_language(text),

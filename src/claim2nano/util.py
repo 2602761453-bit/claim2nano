@@ -15,8 +15,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Iterable
 
-SKILL_VERSION = "1.0.0"
-SCHEMA_VERSION = "1.0.0"
+SKILL_VERSION = "2.0.0"
+SCHEMA_VERSION = "1.1.0"
 
 _ABBREVIATIONS = {
     "al", "approx", "cf", "dr", "e.g", "eq", "fig", "figs", "i.e", "mr", "mrs",

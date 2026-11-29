@@ -1,9 +1,9 @@
 ---
 name: claim2nano
-description: Convert scientific documents into atomic, evidence-grounded claims with exact source spans, provenance, quality validation and standards-aware TriG Nanopublications. Use when a task asks for scientific claim extraction, claim decomposition, evidence alignment, provenance checking, contradiction/duplicate review, or machine-readable Nanopublication export.
+description: Claim2Nano V2 converts scientific documents into atomic, evidence-grounded claims with recursive compound/nested decomposition, paired-group and outcome-list splitting, exact minimum-sufficient evidence, provenance, quality validation and standards-aware TriG Nanopublications. Use for scientific claim extraction, evidence alignment, provenance checking, contradiction/duplicate review, case.json output-contract compliance, or machine-readable Nanopublication export.
 ---
 
-# Claim2Nano — Evidence-Grounded Scientific Nanopublication Skill
+# Claim2Nano V2 — Evidence-Grounded Scientific Nanopublication Skill
 
 ## 1. Purpose
 
@@ -44,7 +44,7 @@ Supported sources:
 | Input | Requirement |
 |---|---|
 | `.md`, `.markdown`, `.txt` | UTF-8 text; headings improve section provenance. |
-| `.json` | Object with `text` and optional `metadata`, `task`, `case_id`. |
+| `.json` | Document object with `text`, or a platform `case.json` with `case_id`, `output_contract`, `paper`/`materials` and `task`. |
 | `.pdf` | Born-digital PDF with a text layer. Scanned PDFs need OCR or supplied text. |
 | DOI / PMID | Identifier only. Without a configured retrieval service, return `unable_to_determine`; never invent content. |
 
@@ -66,6 +66,7 @@ output/
 ├── evidence.json
 ├── provenance.json
 ├── validation_report.json
+├── review_queue.json
 ├── report.md
 ├── manifest.json
 └── nanopublications/
@@ -74,10 +75,11 @@ output/
 ```
 
 `result.json` has a stable schema (`schemas/result.schema.json`, schema version
-`1.0.0`) with:
+`1.1.0`) with:
 
 - `input_id`
-- `case_id` when supplied
+- `case_id` when supplied or recovered from `case.json`
+- `output_contract` and `contract_compliance` when a case declares them
 - `task_status`: `success`, `partial`, `unable_to_determine` or `refused`
 - `document`: title, authors, year, venue, DOI and provenance completeness
 - `claims`: atomic claims with SPO fields, conditions, uncertainty, confidence and validation
@@ -87,9 +89,10 @@ output/
 - `uncertainties`
 - `processing`: Skill version, timestamps, duration and software versions
 
-If an original case supplies an `output_contract`, preserve the required fields and
-copy the Claim2Nano results into that contract without renaming or fabricating
-values. Keep `case_id` unchanged.
+If an original case supplies an `output_contract`, V2 preserves `case_id` and copies
+the matching result/claims/evidence/provenance/report artifacts to the declared paths.
+`contract_compliance` records produced and missing artifacts; unknown contract fields
+are never fabricated.
 
 ## 5. Installation
 
@@ -148,7 +151,7 @@ The Agent's semantic reading is the high-quality front end. Save candidates as
 Rules for candidate generation:
 
 1. One independently verifiable proposition per claim.
-2. Split distinct outcomes, distinct subjects, distinct comparisons and fact/interpretation mixtures.
+2. Split distinct outcomes, distinct subjects, distinct comparisons and fact/interpretation mixtures. V2 also performs recursive conjunction/comma splitting, numeric paired-group splitting ("both older ... and younger ..."), and shared-predicate outcome-list splitting ("for cardiovascular ..., respiratory ..., as well as ...").
 3. Do **not** split a comparison from its reference group, a result from its necessary condition, or a numerical result from its value and unit.
 4. Preserve negative findings, null results, statistical qualifications, study scope, population, time and location.
 5. Never turn `associated with` into `caused`.
@@ -162,11 +165,18 @@ decomposer will propose conservative candidates and mark weak items for review.
 ### Step 3 — Run the pipeline
 
 ```bash
+# Preferred: platform case.json is auto-detected, preserving case_id and contract
+python -m claim2nano run \
+  --input /input/case.json \
+  --output /app/output \
+  --candidates /app/work/candidates.json \
+  --language en
+
+# Or an explicit paper file
 python -m claim2nano run \
   --input /input/paper.pdf \
   --output /app/output \
   --metadata /input/metadata.json \
-  --candidates /app/work/candidates.json \
   --task-file /input/task.md \
   --case-id CASE_ID \
   --language en
@@ -288,7 +298,7 @@ structure are validated with RDFLib. See `docs/CONTROLLED_VOCABULARY_AND_NANOPUB
 
 ## 13. Known limitations
 
-- Automated atomicity, evidence and confidence scores are heuristic quality signals, not calibrated probabilities.
+- Automated atomicity, evidence and confidence scores are heuristic quality signals, not calibrated probabilities. V2 raises local recall substantially but nested/outcome decomposition remains heuristic and can produce malformed wording for unusual syntax.
 - Subject/predicate/object extraction is conservative and can under-identify complex relations.
 - The deterministic fallback decomposer may under-split a sentence containing several findings; Agent-supplied candidates are preferred.
 - Scanned PDFs require OCR; this Skill does not invent a text layer.

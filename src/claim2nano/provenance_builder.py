@@ -11,7 +11,7 @@ import re
 from typing import Any
 
 from .config import Settings, get_settings
-from .util import clamp, sha256_text, stable_id, utc_now, weighted_mean
+from .util import SCHEMA_VERSION, SKILL_VERSION, clamp, sha256_text, stable_id, utc_now, weighted_mean
 
 DOI_RE = re.compile(r"^10\.\d{4,9}/[-._;()/:A-Z0-9]+$", re.IGNORECASE)
 FIELD_STATUSES = {"verified", "user_supplied", "inferred_from_document", "missing", "invalid"}
@@ -233,7 +233,7 @@ def build_provenance(
         )
 
     return {
-        "schema_version": "1.0.0",
+        "schema_version": SCHEMA_VERSION,
         "document_id": document.get("document_id"),
         "source": source,
         "source_uri": _source_uri(source),
@@ -241,7 +241,7 @@ def build_provenance(
         "generation": {
             "generated_at": generated_at,
             "skill": "Claim2Nano",
-            "skill_version": "1.0.0",
+            "skill_version": SKILL_VERSION,
             "agent": "claim2nano deterministic pipeline",
             "method": "agent-assisted or heuristic candidate generation; exact-span evidence alignment; controlled-vocabulary validation",
             "source_retrieval": "local_file" if document.get("source_filename") else "identifier_only_no_retrieval",

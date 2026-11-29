@@ -31,6 +31,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         max_claims=args.max_claims,
         alignment_mode=args.alignment_mode,
         case_id=args.case_id,
+        case_path=args.case,
     )
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -155,6 +156,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--task", help="Extraction objective / question.")
     run.add_argument("--task-file", help="File containing the extraction objective.")
     run.add_argument("--case-id", help="Preserve the caller's case identifier in result.json.")
+    run.add_argument("--case", help="Path to a platform case.json; preserves case_id and output_contract.")
     run.add_argument("--language", default="en", choices=["en", "zh"], help="Report language; evidence is never translated.")
     run.add_argument("--max-claims", type=int, default=60, help="Maximum claims to process.")
     run.add_argument(

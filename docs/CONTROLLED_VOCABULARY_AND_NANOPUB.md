@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-Claim2Nano uses an internal JSON representation for atomic claims and a separate,
+Claim2Nano V2 uses an internal JSON representation for atomic claims and a separate,
 standards-aware RDF/TriG export. Ordinary JSON is never labelled as a Nanopublication.
 The RDF export is validated by parsing it with RDFLib and checking the four required
 named graphs.
@@ -54,6 +54,8 @@ The authoritative definitions and synonyms are in
 | `reduces_risk_of` | decrease | no | `increases_risk_of` |
 | `increases_risk_of` | increase | no | `reduces_risk_of` |
 | `derived_from` | null | no | null |
+| `includes` | null | no | null |
+| `accounts_for` | null | no | null |
 | `unclassified_relationship` | null | no | null |
 
 Chinese synonyms are included for common relations, for example `增加/提高`,
@@ -125,7 +127,7 @@ Skeleton:
 <.../np/#pubinfo> {
   <.../np> dct:created "2026-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
     dct:creator <https://github.com/2602761453-bit/claim2nano> ;
-    c2n:skillVersion "1.0.0" ;
+    c2n:skillVersion "2.0.0" ;
     c2n:serialization "TriG" .
 }
 ```

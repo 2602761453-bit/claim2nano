@@ -347,17 +347,31 @@ def read_document(
     source: str | Path,
     metadata: dict[str, Any] | None = None,
     task: str | None = None,
+    text_override: str | None = None,
+    source_bytes: bytes | None = None,
+    source_name: str | None = None,
 ) -> dict[str, Any]:
-    """Read an input source into a character-offset-preserving document model."""
+    """Read an input source into a character-offset-preserving document model.
+
+    ``text_override`` is used for an embedded ``case.json`` text. Offsets then
+    refer to that extracted text, while the source checksum still refers to the
+    original case JSON bytes. A case loader must never invent this text.
+    """
     supplied_metadata = dict(metadata or {})
     source_value = str(source)
     path = Path(source_value)
     limitations: list[str] = []
-    raw_bytes: bytes | None = None
+    raw_bytes: bytes | None = source_bytes
     source_type = "identifier"
     doi_only = False
 
-    if not path.exists():
+    if text_override is not None:
+        source_type = "json_case_text"
+        document = _build_prose_document(text_override)
+        if source_bytes is None:
+            source_bytes = (text_override or "").encode("utf-8")
+            raw_bytes = source_bytes
+    elif not path.exists():
         if _is_probable_identifier(source_value):
             doi_only = True
             text = normalize_whitespace(source_value)
@@ -429,7 +443,8 @@ def read_document(
     doi = merged_metadata.get("doi") or ""
     identifier_basis = normalize_whitespace(doi or title) or (sha256_bytes(raw_bytes or text.encode("utf-8"))[:16])
     document_id = stable_id("doc", identifier_basis, 12)
-    merged_metadata.setdefault("source_file", path.name if path.exists() else None)
+    effective_name = source_name or (path.name if path.exists() else None)
+    merged_metadata.setdefault("source_file", effective_name)
     merged_metadata.setdefault("source_sha256", sha256_bytes(raw_bytes) if raw_bytes is not None else None)
     merged_metadata.setdefault("metadata_origin", "user_supplied" if supplied_metadata else "inferred_from_document")
 
@@ -437,7 +452,7 @@ def read_document(
         "document_id": document_id,
         "source_type": source_type,
         "source_path": str(path.resolve()) if path.exists() else source_value,
-        "source_filename": path.name if path.exists() else None,
+        "source_filename": effective_name,
         "source_sha256": sha256_bytes(raw_bytes) if raw_bytes is not None else None,
         "text": document["text"],
         "pages": document["pages"],

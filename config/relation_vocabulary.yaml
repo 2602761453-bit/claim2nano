@@ -35,7 +35,7 @@ relations:
   causes:
     label: causes
     definition: The subject is asserted to produce or bring about the object, using explicit causal language.
-    synonyms: [caused, causes, cause, led to, leads to, resulted in, results in, induced, induces, due to, attributable to, 导致, 引起, 造成, 归因于, 使]
+    synonyms: [caused, causes, causing, led to, leads to, resulted in, results in, induced, induces, due to, attributable to, 导致, 引起, 造成, 归因于, 使]
     direction: increase
     causal: true
     inverse: prevents
@@ -49,21 +49,21 @@ relations:
   improves:
     label: improves
     definition: The subject improves a performance, quality, or health outcome.
-    synonyms: [improved, improves, improve, enhanced, enhances, better, 改善, 改进]
+    synonyms: [improved, improves, improve, enhanced, enhances, better, easier, 改善, 改进]
     direction: increase
     causal: false
     inverse: worsens
   worsens:
     label: worsens
     definition: The subject worsens a performance, quality, or health outcome.
-    synonyms: [worsened, worsens, worsen, deteriorated, deteriorates, exacerbated, exacerbates, 恶化, 加剧]
+    synonyms: [worsened, worsens, worsen, deteriorated, deteriorates, exacerbated, exacerbates, harder, 恶化, 加剧]
     direction: decrease
     causal: false
     inverse: improves
   enables:
     label: enables
     definition: The subject makes the object possible or feasible.
-    synonyms: [enabled, enables, enable, allowed, allows, facilitated, facilitates]
+    synonyms: [enabled, enables, enable, ease, eases, allowed, allows, facilitated, facilitates]
     direction: null
     causal: false
     inverse: null
@@ -105,7 +105,7 @@ relations:
   achieves:
     label: achieves
     definition: The subject attains a stated performance level or outcome.
-    synonyms: [achieves, achieved, achieve, reaches, reached, attains, attained, obtained, 达到, 实现]
+    synonyms: [achieves, achieved, achieve, won, wins, reaches, reached, attains, attained, obtained, 达到, 实现]
     direction: null
     causal: false
     inverse: null
@@ -127,6 +127,20 @@ relations:
     label: is derived from
     definition: The subject was produced or calculated from the object.
     synonyms: [derived from, calculated from, based on, generated from]
+    direction: null
+    causal: false
+    inverse: null
+  includes:
+    label: includes
+    definition: The subject study, dataset or group includes the stated population or material.
+    synonyms: [includes, included, include, comprised, comprised of, consisted of, consists of, 包括, 纳入]
+    direction: null
+    causal: false
+    inverse: null
+  accounts_for:
+    label: accounts for
+    definition: The subject explains or accounts for part of an observed association or outcome.
+    synonyms: [accounted for, accounts for, accounted, explains, explained, 解释]
     direction: null
     causal: false
     inverse: null

@@ -3,6 +3,45 @@
 All notable changes to Claim2Nano are documented here. This project follows
 semantic versioning for the Skill and output schema.
 
+## [2.0.0] — 2026-11-30
+
+### Added
+
+- Recursive multi-connector and comma/semicolon decomposition for compound findings.
+- Numeric paired-group splitting (`both older ... and younger ...`).
+- Shared-predicate outcome-list splitting for constructions such as
+  `for cardiovascular ..., respiratory ..., as well as ...`.
+- Chinese negative-cue handling inside CJK text, Chinese comparative/numeric cues,
+  and Chinese methodological/quantitative extraction.
+- Verbatim/containment evidence fallback so exact source claims remain direct support
+  even when heuristic SPO extraction is incomplete.
+- Platform `case.json` auto-detection with `case_id`, `output_contract`, and
+  `contract_compliance`; declared artifacts are copied to contract paths.
+- `review_queue.json` as a standalone audit artifact.
+- Controlled relations for `includes` and `accounts_for`; improved direction handling
+  for `associated with lower` and hyphenated identifiers such as `all-cause`.
+- V2 test coverage for recursive splits, paired groups, outcome lists, Chinese negative
+  cues, and case-contract passthrough.
+
+### Changed
+
+- Local benchmark heuristic atomic precision improved from 0.790 to 0.931, atomic
+  recall from 0.500 to 0.900, evidence recall from 0.500 to 0.900, and consistency
+  from 0.933 to 1.000; RDF validity remained 1.000.
+- Schema version advanced to 1.1.0; Skill version advanced to 2.0.0.
+- `CAUSAL_CUES` no longer treats `cause of death` or similarly hyphenated
+  identifiers as causal language.
+
+### Fixed
+
+- Recursive splitting no longer stops at an unsplittable noun-phrase conjunction.
+- Chinese negative sentences are no longer dropped because of Latin word-boundary
+  assumptions.
+- Exact/verbatim claims are no longer marked contextual merely because SPO extraction
+  was incomplete.
+- Data-record linkage (“data were linked to a registry”) is no longer treated as a
+  scientific association result.
+
 ## [1.0.0] — 2026-11-29
 
 ### Added

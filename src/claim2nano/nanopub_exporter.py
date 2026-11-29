@@ -16,7 +16,7 @@ from typing import Any
 from urllib.parse import quote
 
 from .config import NANOPUB_NAMESPACE, VOCAB_NAMESPACE, Settings
-from .util import sha256_text, stable_id, utc_now
+from .util import SCHEMA_VERSION, SKILL_VERSION, sha256_text, stable_id, utc_now
 
 NP_NS = "http://www.nanopub.org/nschema#"
 NPX_NS = "http://purl.org/nanopub/x/"
@@ -230,7 +230,7 @@ def build_nanopublication(
     pubinfo.add((this_uri, dct.created, Literal(created_at, datatype=xsd.dateTime)))
     pubinfo.add((this_uri, dct.creator, software_node))
     pubinfo.add((this_uri, npx.hasNanopubType, c2n.ScientificClaim))
-    pubinfo.add((this_uri, c2n.skillVersion, Literal("1.0.0")))
+    pubinfo.add((this_uri, c2n.skillVersion, Literal(SKILL_VERSION)))
     pubinfo.add((this_uri, c2n.serialization, Literal("TriG")))
     pubinfo.add((this_uri, c2n.validatedStatus, Literal(claim.get("validation", {}).get("status", "unknown"))))
     pubinfo.add((this_uri, c2n.reviewStatus, Literal("needs_human_review" if claim.get("review_required") else "not_flagged")))

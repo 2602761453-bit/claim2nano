@@ -84,6 +84,22 @@ def _support_flags(
     present, opposite = _relation_signal(evidence_text, claim, settings)
     numeric_score, missing_numbers = number_preservation(claim_text, evidence_text)
     direction_conflict = bool(opposite and not present and claim.get("direction"))
+    # A verbatim or near-verbatim claim is direct evidence even when the
+    # heuristic subject/object extraction failed (for example "This result
+    # won ..." or a Chinese copular quantitative sentence).
+    compact_claim = normalize_whitespace(claim_text).lower()
+    compact_evidence = normalize_whitespace(evidence_text).lower()
+    verbatim = bool(
+        len(compact_claim) >= 30
+        and (
+            compact_claim in compact_evidence
+            or compact_evidence in compact_claim
+            or sequence_ratio(claim_text, evidence_text) >= 0.85
+        )
+    )
+    if verbatim:
+        key_coverage = max(key_coverage, text_coverage * 0.95)
+        present = True
     causal_overreach = bool(
         claim.get("relation", {}).get("causal")
         and not re.search(r"(?i)\b(caus|led to|leads to|resulted in|results in|induced|due to|导致|引起)\w*", evidence_text)
@@ -102,6 +118,7 @@ def _support_flags(
         "predicate_present": present,
         "opposite_predicate_present": opposite,
         "direction_conflict": direction_conflict,
+        "verbatim_match": verbatim,
         "numeric_preservation": round(numeric_score, 4),
         "missing_numbers": missing_numbers,
         "has_number": has_number,

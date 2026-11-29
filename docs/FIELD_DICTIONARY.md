@@ -1,4 +1,4 @@
-# Claim2Nano Field Dictionary (schema 1.0.0)
+# Claim2Nano V2 Field Dictionary (schema 1.1.0)
 
 This document defines every public output field. The machine-readable contract is
 `schemas/result.schema.json`. `null` means **not available or not reported**; it is
@@ -8,9 +8,11 @@ not a placeholder for a guessed value. Arrays are empty when nothing is availabl
 
 | Field | Type | Required | Description | Validation / example |
 |---|---|---|---|---|
-| `schema_version` | string | yes | Output schema version. | Must be `"1.0.0"`. |
+| `schema_version` | string | yes | Output schema version. | Must be `"1.1.0"`. |
 | `input_id` | string | yes | Stable document identifier derived from DOI/title/checksum. | `"doc-5e0a3bd0c068"` |
 | `case_id` | string or null | no | Caller/platform case identifier, preserved unchanged. | `"case-001"` |
+| `output_contract` | object | no | Original case output contract, copied without inventing values. | `{"result":{"path":"result.json"}}` |
+| `contract_compliance` | object | no | Produced/missing artifacts for the case contract. | `{"status":"complete"}` |
 | `task_status` | enum | yes | Execution outcome. | `success`, `partial`, `unable_to_determine`, `refused` |
 | `document` | object | yes | Document and metadata summary. | See below. |
 | `claims` | array | yes | Atomic claim records. | `[]` if none. |
@@ -20,6 +22,7 @@ not a placeholder for a guessed value. Arrays are empty when nothing is availabl
 | `uncertainties` | array | yes | Explicit uncertainty and review items. | Objects with `claim_id`, `type`, `value`, `reason`. |
 | `review_queue` | array | no | Duplicated convenience view of claims needing human review. | Usually mirrors `validation.review_queue`. |
 | `nanopublication_summary` | object | no | Counts, skipped items, serialization and validation summary. | — |
+| `contract_compliance` | object | no | Case contract artifact mapping produced by V2. | — |
 | `alignment_traces` | array | no | Per-claim record of how evidence was selected. | Diagnostic; no source content invented. |
 | `processing` | object | yes | Version, timestamps, duration, options, software versions. | — |
 | `provenance` | object | no | Compact source provenance summary. | Full record in `provenance.json`. |

@@ -6,7 +6,7 @@ import re
 from typing import Any
 
 from .config import Settings
-from .util import clamp, normalize_whitespace, weighted_mean
+from .util import SCHEMA_VERSION, clamp, normalize_whitespace, weighted_mean
 
 RELATIONSHIP_STRENGTH = {
     "direct_support": 5,
@@ -497,7 +497,7 @@ def validate_claims(
         "review_queue": len(review_queue),
     }
     return {
-        "schema_version": "1.0.0",
+        "schema_version": SCHEMA_VERSION,
         "status": overall,
         "issues": issues,
         "counts": counts,

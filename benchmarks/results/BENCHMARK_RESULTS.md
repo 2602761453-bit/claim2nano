@@ -1,6 +1,6 @@
 # Claim2Nano Local Benchmark Results
 
-> Generated: 2026-11-29T13:33:16Z  
+> Generated: 2026-11-29T17:19:55Z  
 > Dataset: `claim2nano-local-benchmark-v1`  
 > LOCAL development benchmark only; not the official three cases, not an official baseline, and not official answers.
 
@@ -15,18 +15,18 @@
 
 | Metric | Paragraph baseline | Claim2Nano heuristic | Oracle-text upper bound |
 |---|---:|---:|---:|
-| Atomic claim precision | 1.0 | 0.7895 | 1.0 |
-| Atomic claim recall | 0.1333 | 0.5 | 1.0 |
-| Claim completeness | 0.1333 | 0.5 | 1.0 |
+| Atomic claim precision | 1.0 | 0.931 | 1.0 |
+| Atomic claim recall | 0.1333 | 0.9 | 1.0 |
+| Claim completeness | 0.1333 | 0.9 | 1.0 |
 | Evidence precision | 1.0 | 1.0 | 0.9667 |
-| Evidence recall | 0.1333 | 0.5 | 0.9667 |
-| Claim-evidence consistency | 1.0 | 0.9333 | 0.8 |
+| Evidence recall | 0.1333 | 0.9 | 0.9667 |
+| Claim-evidence consistency | 1.0 | 1.0 | 0.9333 |
 | Evidence localization accuracy | 1.0 | 1.0 | 1.0 |
-| Mean atomicity score | 0.135 | 0.9011 | 0.954 |
+| Mean atomicity score | 0.325 | 0.9807 | 0.992 |
 | Provenance completeness | 0.6675 | 0.6675 | 0.6675 |
-| RDF validity | 0.0 | 1.0 | 1.0 |
-| Mean evidence span (chars) | 745.5 | 152.7 | 143.1 |
-| Mean processing seconds/document | 0.458 | 0.361 | 0.409 |
+| RDF validity | 1.0 | 1.0 | 1.0 |
+| Mean evidence span (chars) | 745.5 | 146.7 | 143.1 |
+| Mean processing seconds/document | 0.499 | 0.481 | 0.434 |
 
 ## Edge cases (diagnostic oracle-text run)
 

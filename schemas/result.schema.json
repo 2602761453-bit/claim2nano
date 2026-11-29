@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/2602761453-bit/claim2nano/schemas/result.schema.json",
   "title": "Claim2Nano result",
-  "description": "Stable output contract for the Claim2Nano Skill (schema 1.0.0).",
+  "description": "Stable output contract for the Claim2Nano Skill (schema 1.1.0).",
   "type": "object",
   "required": [
     "schema_version",
@@ -17,7 +17,7 @@
     "processing"
   ],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
+    "schema_version": {"const": "1.1.0"},
     "input_id": {"type": "string", "minLength": 1},
     "case_id": {"type": ["string", "null"]},
     "task_status": {
@@ -79,8 +79,8 @@
       "type": "object",
       "required": ["skill_version", "schema_version", "started_at", "finished_at", "duration_seconds"],
       "properties": {
-        "skill_version": {"const": "1.0.0"},
-        "schema_version": {"const": "1.0.0"},
+        "skill_version": {"const": "2.0.0"},
+        "schema_version": {"const": "1.1.0"},
         "started_at": {"type": "string"},
         "finished_at": {"type": ["string", "null"]},
         "duration_seconds": {"type": ["number", "null"]},

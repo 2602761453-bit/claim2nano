@@ -68,6 +68,16 @@ Do not bind a whole abstract or page merely because it contains the claim.
 Only direct/indirect evidence is exported as a supported assertion. Contextual and
 insufficient records are retained for transparency and review.
 
+## 5.1 V2 verbatim/containment fallback
+
+If the claim is at least 30 characters and appears verbatim inside the evidence, or
+the evidence appears inside the claim, or their normalized sequence similarity is at
+least 0.85, V2 treats the relation as present and raises key coverage toward the
+text coverage. This prevents exact source claims from being labelled `contextual`
+solely because heuristic subject/object extraction missed a framing phrase such as
+“This result” or a Chinese copular measurement. It does not bypass offset
+verification, numeric preservation, direction checks or RDF validation.
+
 ## 6. Direct-support gate
 
 The default gate is configurable in `config/validation_rules.yaml`:
