@@ -176,7 +176,37 @@ python -m claim2nano validate --output examples/demo_output
 The benchmark writes `benchmarks/results/actual_results.json` and
 `benchmarks/results/BENCHMARK_RESULTS.md`.
 
-## 9. Known limitations
+## 9. Reusable evaluation question set
+
+These are **development questions**, not official platform cases and not an official
+answer key. They are reusable for regression testing or manual review. Each question
+should be answered from the source, with an exact evidence span and provenance record.
+
+| # | Question | Main checks |
+|---:|---|---|
+| Q1 | Which findings in the input are independently verifiable, and which are interpretations? | atomicity, claim type, no fact/interpretation mixing |
+| Q2 | For each claim, what are the subject, predicate, object and direction? | SPO completeness and direction |
+| Q3 | Which experimental conditions or population limits must stay attached to each claim? | qualifier preservation |
+| Q4 | What is the smallest source passage that still supports each claim? | minimum sufficient evidence |
+| Q5 | Can every evidence span be reproduced from page, section and character offsets? | localization and exact-slice check |
+| Q6 | Which claims are quantitative, and does every number/unit appear in the evidence? | numeric preservation |
+| Q7 | Which claims are associative only, and which are explicitly causal? | causal vs correlational |
+| Q8 | Which claims are negative findings or null results, and what exactly was tested? | negative-finding integrity |
+| Q9 | Are any claims duplicates, near-duplicates or contradictions, and do their conditions differ? | identity/context handling |
+| Q10 | Which metadata fields are verified, user-supplied, inferred, missing or invalid? | provenance status |
+| Q11 | Which claims require human review, and what specific action is needed? | review queue quality |
+| Q12 | Is each exported RDF file a valid four-graph Nanopublication, not relabelled JSON? | RDF/structure validation |
+
+Suggested pass conditions for a development run:
+
+- every exported claim has direct or indirect evidence with `locator_verified=true`;
+- every numeric claim preserves its reported values;
+- no unsupported claim is exported as valid;
+- contradictions are recorded rather than silently resolved;
+- missing metadata remains missing/null;
+- all generated TriG files parse and have four named graphs.
+
+## 10. Known limitations
 
 - Heuristic confidence is a quality signal, not calibrated probability.
 - The deterministic decomposer under-extracts findings that share one sentence.
