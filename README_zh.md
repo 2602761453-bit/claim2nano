@@ -2,7 +2,7 @@
 
 **证据锚定式科研断言拆解与纳米出版物生成 Agent Skill**
 
-GitHub 仓库：`__GITHUB_URL_PENDING__`
+GitHub 仓库：`https://github.com/2602761453-bit/claim2nano`
 
 Claim2Nano 将科研文本转换为原子化、可独立验证的断言；为每条断言定位最小充分原文证据；
 记录页码、章节、字符偏移、原文校验和；执行自动质量校验；并导出可被程序直接读取的
