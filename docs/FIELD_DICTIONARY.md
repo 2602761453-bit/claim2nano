@@ -168,6 +168,38 @@ not a placeholder for a guessed value. Arrays are empty when nothing is availabl
 | `output_inventory` | array | Path, size and SHA-256 for every output except the manifest itself. |
 | `failure` | object or null | Structured failure details. |
 
+## Confidence scoring formula
+
+The per-claim overall score is a weighted mean of seven factors:
+
+```text
+overall =
+  0.15 * extraction
++ 0.15 * atomicity
++ 0.20 * evidence_relevance
++ 0.15 * evidence_completeness
++ 0.10 * localization
++ 0.10 * relationship
++ 0.15 * provenance
+```
+
+Definitions:
+
+- `extraction`: candidate provenance and completeness of supplied structured fields.
+- `atomicity`: the atomicity heuristic score.
+- `evidence_relevance`: key-token coverage of the selected span.
+- `evidence_completeness`: `0.5 * coverage + 0.3 * numeric_preservation + 0.2 * predicate_present`.
+- `localization`: exact-offset verification and extraction-method quality.
+- `relationship`: controlled-vocabulary mapping quality, reduced for conflict.
+- `provenance`: weighted source metadata completeness.
+
+Safety caps: no evidence → at most 0.35; contextual/insufficient evidence → at most
+0.45; contradictory evidence → at most 0.25.
+
+The overall score is explicitly labelled
+`heuristic_quality_score_not_calibrated_probability`. It has not been calibrated
+against human ratings and must not be interpreted as a probability of truth.
+
 ## Validation state rules
 
 - `invalid`: at least one blocking error (non-atomic below 0.60, contradicted evidence, invalid offsets, causal overreach with correlational evidence, invalid metadata, failed RDF).
