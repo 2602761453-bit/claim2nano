@@ -1,0 +1,20 @@
+# No secrets, local caches or generated artifacts are committed.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.deps/
+.wheels/
+_smoke/
+output/
+examples/demo_output/
+benchmarks/_tmp/
+*.egg-info/
+build/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+.env

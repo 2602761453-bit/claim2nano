@@ -1,0 +1,50 @@
+schema_version: "1.0"
+thresholds:
+  atomic_claim_valid: 0.80
+  atomic_claim_warning: 0.60
+  max_claim_words: 55
+  hard_max_claim_words: 80
+  evidence_direct_min: 0.62
+  evidence_indirect_min: 0.42
+  evidence_completeness_min: 0.55
+  evidence_quote_min_chars: 30
+  evidence_quote_max_chars: 700
+  provenance_warning: 0.55
+  provenance_error: 0.30
+  confidence_warning: 0.50
+  confidence_error: 0.30
+  fuzzy_match_min: 0.82
+  near_duplicate_min: 0.92
+  max_heuristic_claims: 60
+weights:
+  provenance_completeness:
+    title: 0.15
+    authors: 0.12
+    year: 0.12
+    doi: 0.12
+    venue: 0.08
+    source_file: 0.12
+    source_sha256: 0.12
+    version: 0.04
+    url: 0.05
+    retrieval_timestamp: 0.04
+    publication_date: 0.04
+  confidence:
+    extraction: 0.15
+    atomicity: 0.15
+    evidence_relevance: 0.20
+    evidence_completeness: 0.15
+    localization: 0.10
+    relationship: 0.10
+    provenance: 0.15
+metadata:
+  valid_year_min: 1800
+  valid_year_max: 2100
+  required_any_identifier: [doi, pmid, url, source_sha256]
+review:
+  always_review:
+    - unclassified_relationship
+    - contradictory_claims
+    - causal_overreach
+    - insufficient_evidence
+    - ambiguous_claim_type

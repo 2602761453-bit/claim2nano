@@ -1,0 +1,162 @@
+{
+  "dataset_id": "claim2nano-reusable-development-examples-v1",
+  "label": "Reusable development examples — NOT official challenge cases and NOT official answers.",
+  "disclaimer": "These 24 examples exist to demonstrate the interface and to let users test the Skill. ResNet and HUSK excerpts are short quotations from public abstracts; the Chinese examples are explicitly synthetic and must not be cited as findings from a real study.",
+  "examples": [
+    {
+      "example_id": "ex-001", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "Deeper neural networks are more difficult to train.", "claim_type": "experimental_observation", "subject": "deeper neural networks", "predicate": "are more difficult to train", "object": "training difficulty", "relation_id": "has_property", "conditions": [], "uncertainty": []},
+      "evidence_quote": "Deeper neural networks are more difficult to train.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-002", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "The residual learning framework eases training of networks substantially deeper than those used previously.", "claim_type": "methodological_claim", "subject": "residual learning framework", "predicate": "eases training of", "object": "networks substantially deeper than those used previously", "relation_id": "enables", "conditions": [], "uncertainty": []},
+      "evidence_quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-003", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "The residual networks are easier to optimize according to the authors' empirical evidence.", "claim_type": "comparative_claim", "subject": "residual networks", "predicate": "are easier to optimize", "object": "optimization difficulty", "relation_id": "improves", "conditions": ["according to the authors' empirical evidence"], "uncertainty": ["author_reported_comparison"]},
+      "evidence_quote": "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-004", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "Residual networks can gain accuracy from considerably increased depth.", "claim_type": "experimental_observation", "subject": "residual networks", "predicate": "can gain accuracy from", "object": "considerably increased depth", "relation_id": "increases", "conditions": [], "uncertainty": ["hedged_modality"]},
+      "evidence_quote": "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-005", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "A residual network with up to 152 layers is eight times deeper than VGG networks while having lower complexity.", "claim_type": "comparative_claim", "subject": "a residual network with up to 152 layers", "predicate": "is deeper and less complex than", "object": "VGG networks", "relation_id": "outperforms", "conditions": ["ImageNet dataset", "depth up to 152 layers", "8x deeper than VGG"], "uncertainty": []},
+      "evidence_quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets but still having lower complexity.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-006", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "An ensemble of the residual networks achieves 3.57% error on the ImageNet test set.", "claim_type": "quantitative_result", "subject": "an ensemble of the residual networks", "predicate": "achieves", "object": "3.57% error on the ImageNet test set", "relation_id": "achieves", "conditions": ["ImageNet test set"], "uncertainty": []},
+      "evidence_quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-007", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "The reported result won first place in the ILSVRC 2015 classification task.", "claim_type": "experimental_observation", "subject": "the reported residual-network result", "predicate": "won first place in", "object": "ILSVRC 2015 classification task", "relation_id": "achieves", "conditions": [], "uncertainty": []},
+      "evidence_quote": "This result won the 1st place on the ILSVRC 2015 classification task.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-008", "source_id": "resnet", "label": "English, real public abstract excerpt",
+      "claim": {"text": "The authors obtained a 28% relative improvement on the COCO object detection dataset using extremely deep representations.", "claim_type": "quantitative_result", "subject": "the authors' extremely deep representations", "predicate": "produce", "object": "a 28% relative improvement on COCO object detection", "relation_id": "causes", "conditions": ["COCO object detection dataset"], "uncertainty": []},
+      "evidence_quote": "Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset.", "page": 1, "section": "Abstract"
+    },
+    {
+      "example_id": "ex-009", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "Physical activity was associated with lower all-cause mortality among older individuals (HR 0.75, 95% CI 0.67–0.84) in crude models.", "claim_type": "correlational_claim", "subject": "physical activity", "predicate": "was associated with lower", "object": "all-cause mortality in older individuals", "relation_id": "associated_with", "conditions": ["older individuals", "crude models", "HR 0.75", "95% CI 0.67–0.84"], "uncertainty": ["observational_association"]},
+      "evidence_quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67–0.84)) and younger individuals (HR 0.82 (95% CI 0.72–0.92)) (crude models, HR: risk associated with moving from low intensity, short duration to low intensity, longer duration PA, and from low intensity, longer duration to high intensity).", "page": 1, "section": "Abstract Results"
+    },
+    {
+      "example_id": "ex-010", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "Physical activity was associated with lower all-cause mortality among younger individuals (HR 0.82, 95% CI 0.72–0.92) in crude models.", "claim_type": "correlational_claim", "subject": "physical activity", "predicate": "was associated with lower", "object": "all-cause mortality in younger individuals", "relation_id": "associated_with", "conditions": ["younger individuals", "crude models", "HR 0.82", "95% CI 0.72–0.92"], "uncertainty": ["observational_association"]},
+      "evidence_quote": "PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67–0.84)) and younger individuals (HR 0.82 (95% CI 0.72–0.92)) (crude models, HR: risk associated with moving from low intensity, short duration to low intensity, longer duration PA, and from low intensity, longer duration to high intensity).", "page": 1, "section": "Abstract Results"
+    },
+    {
+      "example_id": "ex-011", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "Smoking, education, somatic diagnoses and mental health accounted for some of the association between physical activity and mortality.", "claim_type": "correlational_claim", "subject": "smoking, education, somatic diagnoses and mental health", "predicate": "accounted for some of the association between", "object": "physical activity and mortality", "relation_id": "associated_with", "conditions": [], "uncertainty": ["residual_confounding_possible"]},
+      "evidence_quote": "Smoking, education, somatic diagnoses and mental health accounted for some of the association between physical activity and mortality, but a separate protective effect of PA remained in fully adjusted models for cardiovascular (HR 0.78 (95% CI 0.66–0.92)) and respiratory (HR 0.45 (95% CI 0.32–0.63) mortality (both age-groups together), as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66–0.83).", "page": 1, "section": "Abstract Results"
+    },
+    {
+      "example_id": "ex-012", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "A separate protective association of physical activity with cardiovascular mortality remained in fully adjusted models (HR 0.78, 95% CI 0.66–0.92).", "claim_type": "correlational_claim", "subject": "physical activity", "predicate": "remained associated with lower", "object": "cardiovascular mortality", "relation_id": "reduces_risk_of", "conditions": ["fully adjusted models", "both age groups", "HR 0.78", "95% CI 0.66–0.92"], "uncertainty": ["observational_association"]},
+      "evidence_quote": "Smoking, education, somatic diagnoses and mental health accounted for some of the association between physical activity and mortality, but a separate protective effect of PA remained in fully adjusted models for cardiovascular (HR 0.78 (95% CI 0.66–0.92)) and respiratory (HR 0.45 (95% CI 0.32–0.63) mortality (both age-groups together), as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66–0.83).", "page": 1, "section": "Abstract Results"
+    },
+    {
+      "example_id": "ex-013", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "A separate protective association of physical activity with respiratory mortality remained in fully adjusted models (HR 0.45, 95% CI 0.32–0.63).", "claim_type": "correlational_claim", "subject": "physical activity", "predicate": "remained associated with lower", "object": "respiratory mortality", "relation_id": "reduces_risk_of", "conditions": ["fully adjusted models", "both age groups", "HR 0.45", "95% CI 0.32–0.63"], "uncertainty": ["observational_association"]},
+      "evidence_quote": "Smoking, education, somatic diagnoses and mental health accounted for some of the association between physical activity and mortality, but a separate protective effect of PA remained in fully adjusted models for cardiovascular (HR 0.78 (95% CI 0.66–0.92)) and respiratory (HR 0.45 (95% CI 0.32–0.63) mortality (both age-groups together), as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66–0.83).", "page": 1, "section": "Abstract Results"
+    },
+    {
+      "example_id": "ex-014", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "In fully adjusted models, physical activity remained associated with lower all-cause mortality in the older age group (HR 0.74, 95% CI 0.66–0.83).", "claim_type": "correlational_claim", "subject": "physical activity", "predicate": "remained associated with lower", "object": "all-cause mortality in the older age group", "relation_id": "reduces_risk_of", "conditions": ["fully adjusted models", "older age group", "HR 0.74", "95% CI 0.66–0.83"], "uncertainty": ["observational_association"]},
+      "evidence_quote": "Smoking, education, somatic diagnoses and mental health accounted for some of the association between physical activity and mortality, but a separate protective effect of PA remained in fully adjusted models for cardiovascular (HR 0.78 (95% CI 0.66–0.92)) and respiratory (HR 0.45 (95% CI 0.32–0.63) mortality (both age-groups together), as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66–0.83).", "page": 1, "section": "Abstract Results"
+    },
+    {
+      "example_id": "ex-015", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "The HUSK study included 20,506 individuals born in 1950–1957 and 2,225 individuals born in 1925–1927.", "claim_type": "methodological_claim", "subject": "the HUSK study", "predicate": "included", "object": "20,506 individuals born 1950–1957 and 2,225 born 1925–1927", "relation_id": "has_property", "conditions": ["community-based cohort", "baseline ages 40–49 and 70–74"], "uncertainty": []},
+      "evidence_quote": "The study included 20,506 individuals born 1950–1957 and 2,225 born in 1925–1927 (baseline age 40–49 and 70–74).", "page": 1, "section": "Abstract Method"
+    },
+    {
+      "example_id": "ex-016", "source_id": "husk", "label": "English, real public abstract excerpt",
+      "claim": {"text": "Physical activity groups in the HUSK analysis were based on self-report.", "claim_type": "methodological_claim", "subject": "physical activity groups", "predicate": "were based on", "object": "self-report", "relation_id": "derived_from", "conditions": [], "uncertainty": []},
+      "evidence_quote": "Based on self-report, individuals were grouped as habitually performing low intensity, short duration, low intensity, longer duration or high intensity PA.", "page": 1, "section": "Abstract Method"
+    },
+    {
+      "example_id": "ex-017", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "在 pH 7 和 25°C 条件下，材料 A 对铅离子的吸附容量为 128 mg/g。", "claim_type": "quantitative_result", "subject": "材料 A", "predicate": "吸附容量为", "object": "128 mg/g", "relation_id": "has_property", "conditions": ["pH 7", "25°C"], "uncertainty": []},
+      "evidence_quote": "在 pH 7 和 25°C 条件下，材料 A 对铅离子的吸附容量为 128 mg/g。", "page": 1, "section": "结果"
+    },
+    {
+      "example_id": "ex-018", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "材料 A 对铅离子的吸附容量高于材料 B。", "claim_type": "comparative_claim", "subject": "材料 A", "predicate": "高于", "object": "材料 B 的吸附容量", "relation_id": "outperforms", "conditions": ["相同实验条件"], "uncertainty": []},
+      "evidence_quote": "相同条件下，材料 A 对铅离子的吸附容量显著高于材料 B。", "page": 1, "section": "结果"
+    },
+    {
+      "example_id": "ex-019", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "材料 A 的吸附容量随温度升高而增加。", "claim_type": "causal_claim", "subject": "温度升高", "predicate": "使吸附容量增加", "object": "材料 A 的吸附容量", "relation_id": "increases", "conditions": ["实验温度范围"], "uncertainty": []},
+      "evidence_quote": "在实验温度范围内，材料 A 的吸附容量随温度升高而增加。", "page": 1, "section": "结果"
+    },
+    {
+      "example_id": "ex-020", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "经过 5 次循环后，材料 A 保持初始吸附容量的 92%。", "claim_type": "quantitative_result", "subject": "材料 A", "predicate": "保持", "object": "初始吸附容量的 92%", "relation_id": "has_property", "conditions": ["经过 5 次循环"], "uncertainty": []},
+      "evidence_quote": "经过 5 次循环后，材料 A 仍保持初始吸附容量的 92%。", "page": 1, "section": "结果"
+    },
+    {
+      "example_id": "ex-021", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "研究未观察到材料 A 对斑马鱼胚胎的显著急性毒性。", "claim_type": "negative_finding", "subject": "材料 A", "predicate": "未观察到显著急性毒性", "object": "斑马鱼胚胎", "relation_id": "no_effect_on", "conditions": ["急性暴露实验"], "uncertainty": ["absence_of_evidence_not_proof_of_safety"]},
+      "evidence_quote": "在急性暴露实验中，研究未观察到材料 A 对斑马鱼胚胎的显著急性毒性。", "page": 1, "section": "结果"
+    },
+    {
+      "example_id": "ex-022", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "作者认为材料 A 的高比表面积可能促进铅离子吸附。", "claim_type": "interpretive_claim", "subject": "作者", "predicate": "认为可能促进", "object": "高比表面积对铅离子吸附的作用", "relation_id": "associated_with", "conditions": [], "uncertainty": ["author_interpretation", "hedged_modality"]},
+      "evidence_quote": "作者认为，材料 A 的高比表面积可能促进了铅离子的吸附。", "page": 1, "section": "讨论"
+    },
+    {
+      "example_id": "ex-023", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "在模拟废水中，材料 A 将铅浓度从 10 mg/L 降低到 0.05 mg/L。", "claim_type": "quantitative_result", "subject": "材料 A", "predicate": "将铅浓度降低到", "object": "0.05 mg/L", "relation_id": "decreases", "conditions": ["模拟废水", "初始铅浓度 10 mg/L"], "uncertainty": []},
+      "evidence_quote": "在模拟废水中，材料 A 将铅浓度从 10 mg/L 降低到 0.05 mg/L。", "page": 1, "section": "结果"
+    },
+    {
+      "example_id": "ex-024", "source_id": "zh-synthetic", "label": "Chinese, synthetic demonstration fixture (not a real study)",
+      "claim": {"text": "上述结论仅适用于实验室规模的批式实验。", "claim_type": "limitation", "subject": "上述结论", "predicate": "仅适用于", "object": "实验室规模的批式实验", "relation_id": "has_property", "conditions": [], "uncertainty": ["scope_limited_to_study"]},
+      "evidence_quote": "上述结论仅适用于实验室规模的批式实验，不能直接外推到连续流工程系统。", "page": 1, "section": "结论"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "resnet",
+      "label": "Real public abstract excerpt (demonstration only)",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": ["Kaiming He", "Xiangyu Zhang", "Shaoqing Ren", "Jian Sun"],
+      "year": 2016,
+      "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "doi": "10.1109/CVPR.2016.90",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "text": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset."
+    },
+    {
+      "source_id": "husk",
+      "label": "Real public abstract excerpt (demonstration only)",
+      "title": "Physical activity is independently associated with reduced mortality: 15-years follow-up of the Hordaland Health Study (HUSK)",
+      "authors": ["Øyvind Kopperstad", "Jens Christoffer Skogen", "Børge Sivertsen", "Grethe S. Tell", "Solbjørg Makalani Myrtveit Sæther"],
+      "year": 2017,
+      "venue": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0172932",
+      "url": "https://doi.org/10.1371/journal.pone.0172932",
+      "text": "Data from the community-based Hordaland Health Study (HUSK, 1997–99) were linked to the Norwegian Cause of Death Registry. The study included 20,506 individuals born 1950–1957 and 2,225 born in 1925–1927 (baseline age 40–49 and 70–74). Based on self-report, individuals were grouped as habitually performing low intensity, short duration, low intensity, longer duration or high intensity PA. The hazard ratios (HR) for all-cause and cause-specific mortality during follow-up were calculated. PA was associated with lower all-cause mortality in both older (HR 0.75 (95% CI 0.67–0.84)) and younger individuals (HR 0.82 (95% CI 0.72–0.92)) (crude models, HR: risk associated with moving from low intensity, short duration to low intensity, longer duration PA, and from low intensity, longer duration to high intensity). Smoking, education, somatic diagnoses and mental health accounted for some of the association between physical activity and mortality, but a separate protective effect of PA remained in fully adjusted models for cardiovascular (HR 0.78 (95% CI 0.66–0.92)) and respiratory (HR 0.45 (95% CI 0.32–0.63) mortality (both age-groups together), as well as all-cause mortality in the older age group (HR 0.74, 95%CI 0.66–0.83)."
+    },
+    {
+      "source_id": "zh-synthetic",
+      "label": "SYNTHETIC Chinese demonstration fixture — not a real publication and not citable",
+      "title": "合成演示文本：材料 A 吸附实验（非真实论文）",
+      "authors": ["Claim2Nano synthetic demonstration corpus"],
+      "year": 2026,
+      "venue": "Synthetic development fixture",
+      "doi": null,
+      "url": null,
+      "text": "在 pH 7 和 25°C 条件下，材料 A 对铅离子的吸附容量为 128 mg/g。相同条件下，材料 A 对铅离子的吸附容量显著高于材料 B。在实验温度范围内，材料 A 的吸附容量随温度升高而增加。经过 5 次循环后，材料 A 仍保持初始吸附容量的 92%。在急性暴露实验中，研究未观察到材料 A 对斑马鱼胚胎的显著急性毒性。作者认为，材料 A 的高比表面积可能促进了铅离子的吸附。在模拟废水中，材料 A 将铅浓度从 10 mg/L 降低到 0.05 mg/L。上述结论仅适用于实验室规模的批式实验，不能直接外推到连续流工程系统。"
+    }
+  ]
+}

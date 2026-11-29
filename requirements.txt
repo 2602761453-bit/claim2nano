@@ -1,0 +1,10 @@
+# Runtime dependencies for Claim2Nano.
+# The core pipeline deliberately uses the Python standard library plus these
+# packages; PyMuPDF is optional and only needed for PDF input.
+PyYAML>=6.0,<7
+rdflib>=7.0,<9
+PyMuPDF>=1.24,<3
+
+# Test / validation extras
+pytest>=8,<10
+jsonschema>=4.20,<5

@@ -1,0 +1,26 @@
+{
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+    "Kaiming He",
+    "Xiangyu Zhang",
+    "Shaoqing Ren",
+    "Jian Sun"
+  ],
+  "year": 2016,
+  "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "publisher": "IEEE",
+  "doi": "10.1109/CVPR.2016.90",
+  "url": "https://arxiv.org/abs/1512.03385",
+  "version": "arXiv:1512.03385",
+  "_origins": {
+    "title": "user_supplied",
+    "authors": "user_supplied",
+    "year": "user_supplied",
+    "venue": "user_supplied",
+    "publisher": "user_supplied",
+    "doi": "user_supplied",
+    "url": "user_supplied",
+    "version": "user_supplied"
+  },
+  "fixture_note": "Bibliographic metadata is supplied for demonstration; it is not marked verified by an external registry in this run."
+}

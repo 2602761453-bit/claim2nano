@@ -1,0 +1,139 @@
+schema_version: "1.0"
+description: >
+  Controlled scientific relationship vocabulary. Synonyms are matched
+  case-insensitively on word boundaries. A relation is only assigned when an
+  explicit surface cue is present; otherwise the claim is flagged as ambiguous.
+relations:
+  increases:
+    label: increases
+    definition: The subject raises the level, rate, or probability of the object relative to a stated reference.
+    synonyms: [increase, increased, increases, higher, elevated, enhanced, greater, improve, improved, improves, 增加, 提高, 升高, 增强, 提升]
+    direction: increase
+    causal: false
+    inverse: decreases
+  decreases:
+    label: decreases
+    definition: The subject lowers the level, rate, or probability of the object relative to a stated reference.
+    synonyms: [decrease, decreased, decreases, reduced, reduce, reduces, lower, lowered, attenuated, diminished, 降低, 减少, 下降, 减弱]
+    direction: decrease
+    causal: false
+    inverse: increases
+  no_effect_on:
+    label: has no detected effect on
+    definition: No statistically or experimentally supported effect on the object was detected under the stated conditions.
+    synonyms: [no effect on, no significant effect, no significant effect on, did not affect, did not significantly affect, no association with, not associated with, no significant difference in, no difference in, 无显著影响, 没有显著影响, 无显著差异, 不相关, 未观察到]
+    direction: null
+    causal: false
+    inverse: null
+  associated_with:
+    label: is associated with
+    definition: A statistical or observed association is reported; causation is not asserted.
+    synonyms: [associated with, association with, associated, correlates with, correlated with, correlation with, linked to, relationship with, 相关, 关联, 呈正相关, 呈负相关]
+    direction: null
+    causal: false
+    inverse: null
+  causes:
+    label: causes
+    definition: The subject is asserted to produce or bring about the object, using explicit causal language.
+    synonyms: [caused, causes, cause, led to, leads to, resulted in, results in, induced, induces, due to, attributable to, 导致, 引起, 造成, 归因于, 使]
+    direction: increase
+    causal: true
+    inverse: prevents
+  prevents:
+    label: prevents
+    definition: The subject is asserted to prevent, block, or eliminate the object.
+    synonyms: [prevented, prevents, prevent, blocked, blocks, inhibited, inhibits, suppressed, suppresses, 预防, 阻止, 抑制]
+    direction: decrease
+    causal: true
+    inverse: causes
+  improves:
+    label: improves
+    definition: The subject improves a performance, quality, or health outcome.
+    synonyms: [improved, improves, improve, enhanced, enhances, better, 改善, 改进]
+    direction: increase
+    causal: false
+    inverse: worsens
+  worsens:
+    label: worsens
+    definition: The subject worsens a performance, quality, or health outcome.
+    synonyms: [worsened, worsens, worsen, deteriorated, deteriorates, exacerbated, exacerbates, 恶化, 加剧]
+    direction: decrease
+    causal: false
+    inverse: improves
+  enables:
+    label: enables
+    definition: The subject makes the object possible or feasible.
+    synonyms: [enabled, enables, enable, allowed, allows, facilitated, facilitates]
+    direction: null
+    causal: false
+    inverse: null
+  requires:
+    label: requires
+    definition: The subject depends on or needs the object.
+    synonyms: [requires, require, required, depends on, dependent on]
+    direction: null
+    causal: false
+    inverse: null
+  predicts:
+    label: predicts
+    definition: The subject forecasts or is statistically predictive of the object.
+    synonyms: [predicts, predicted, predictive of, forecast, forecasts]
+    direction: null
+    causal: false
+    inverse: null
+  outperforms:
+    label: outperforms
+    definition: The subject performs better than the stated comparison object.
+    synonyms: [outperformed, outperforms, outperform, superior to, better than, exceeds, 优于, 超过, 高于]
+    direction: increase
+    causal: false
+    inverse: underperforms
+  underperforms:
+    label: underperforms
+    definition: The subject performs worse than the stated comparison object.
+    synonyms: [underperformed, underperforms, inferior to, worse than, 低于]
+    direction: decrease
+    causal: false
+    inverse: outperforms
+  has_property:
+    label: has property
+    definition: The subject exhibits a described property or state; no direction is asserted.
+    synonyms: [is, are, was, were, has, have, had, exhibits, exhibited, shows, showed, remains, remained, 为, 是, 具有, 表现出]
+    direction: null
+    causal: false
+    inverse: null
+  achieves:
+    label: achieves
+    definition: The subject attains a stated performance level or outcome.
+    synonyms: [achieves, achieved, achieve, reaches, reached, attains, attained, obtained, 达到, 实现]
+    direction: null
+    causal: false
+    inverse: null
+  reduces_risk_of:
+    label: reduces risk of
+    definition: The subject lowers the risk or hazard of the object.
+    synonyms: [reduced risk of, reduces risk of, lower risk of, lowers risk of, protective against, 降低风险]
+    direction: decrease
+    causal: false
+    inverse: increases_risk_of
+  increases_risk_of:
+    label: increases risk of
+    definition: The subject raises the risk or hazard of the object.
+    synonyms: [increased risk of, increases risk of, higher risk of, raises risk of]
+    direction: increase
+    causal: false
+    inverse: reduces_risk_of
+  derived_from:
+    label: is derived from
+    definition: The subject was produced or calculated from the object.
+    synonyms: [derived from, calculated from, based on, generated from]
+    direction: null
+    causal: false
+    inverse: null
+  unclassified_relationship:
+    label: unclassified relationship
+    definition: No controlled-vocabulary relation could be assigned with confidence; the natural-language predicate is retained and human review is required.
+    synonyms: []
+    direction: null
+    causal: false
+    inverse: null

@@ -1,0 +1,275 @@
+{
+  "dataset_id": "claim2nano-local-benchmark-v1",
+  "label": "LOCAL development benchmark only; not the official three cases, not an official baseline, and not official answers.",
+  "generated_at": "2026-11-29T13:33:16Z",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "win32",
+    "rdflib": "8.0.0a0",
+    "pymupdf": "2.2"
+  },
+  "fixtures": {
+    "source_count": 4,
+    "gold_claim_count": 30,
+    "sources": [
+      {
+        "source_id": "resnet",
+        "label": "Real public abstract excerpt (demonstration only)",
+        "source_type": "real_public_excerpt",
+        "gold_claims": 8
+      },
+      {
+        "source_id": "husk",
+        "label": "Real public abstract excerpt (demonstration only)",
+        "source_type": "real_public_excerpt",
+        "gold_claims": 8
+      },
+      {
+        "source_id": "zh-synthetic",
+        "label": "SYNTHETIC Chinese demonstration fixture — not a real publication and not citable",
+        "source_type": "synthetic_language_fixture",
+        "gold_claims": 8
+      },
+      {
+        "source_id": "edge-synthetic",
+        "label": "SYNTHETIC benchmark fixture for duplicates, conflicts, negative findings and missing metadata",
+        "source_type": "synthetic_edge_fixture",
+        "gold_claims": 6
+      }
+    ]
+  },
+  "metrics_by_mode": {
+    "paragraph_baseline": {
+      "predicted_claims": 4,
+      "gold_claims": 30,
+      "matched_gold_claims": 4,
+      "atomic_claim_precision": 1.0,
+      "atomic_claim_recall": 0.1333,
+      "claim_completeness": 0.1333,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.1333,
+      "claim_evidence_consistency": 1.0,
+      "evidence_localization_accuracy": 1.0,
+      "mean_atomicity_score": 0.135,
+      "mean_confidence": 0.8077,
+      "provenance_completeness": 0.6675,
+      "mean_evidence_span_chars": 745.5,
+      "nanopublications_valid": 0,
+      "nanopublications_total": 0,
+      "rdf_serialization_validity": 0.0,
+      "validation_warnings": 7,
+      "review_queue_items": 4,
+      "total_processing_seconds": 1.832,
+      "mean_processing_seconds": 0.458,
+      "human_correction_time": "not_evaluated"
+    },
+    "claim2nano_heuristic": {
+      "predicted_claims": 19,
+      "gold_claims": 30,
+      "matched_gold_claims": 15,
+      "atomic_claim_precision": 0.7895,
+      "atomic_claim_recall": 0.5,
+      "claim_completeness": 0.5,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "claim_evidence_consistency": 0.9333,
+      "evidence_localization_accuracy": 1.0,
+      "mean_atomicity_score": 0.9011,
+      "mean_confidence": 0.8611,
+      "provenance_completeness": 0.6675,
+      "mean_evidence_span_chars": 152.7,
+      "nanopublications_valid": 18,
+      "nanopublications_total": 18,
+      "rdf_serialization_validity": 1.0,
+      "validation_warnings": 15,
+      "review_queue_items": 7,
+      "total_processing_seconds": 1.446,
+      "mean_processing_seconds": 0.361,
+      "human_correction_time": "not_evaluated"
+    },
+    "claim2nano_oracle_text_upper_bound": {
+      "predicted_claims": 30,
+      "gold_claims": 30,
+      "matched_gold_claims": 30,
+      "atomic_claim_precision": 1.0,
+      "atomic_claim_recall": 1.0,
+      "claim_completeness": 1.0,
+      "evidence_precision": 0.9667,
+      "evidence_recall": 0.9667,
+      "claim_evidence_consistency": 0.8,
+      "evidence_localization_accuracy": 1.0,
+      "mean_atomicity_score": 0.954,
+      "mean_confidence": 0.8121,
+      "provenance_completeness": 0.6675,
+      "mean_evidence_span_chars": 143.1,
+      "nanopublications_valid": 23,
+      "nanopublications_total": 23,
+      "rdf_serialization_validity": 1.0,
+      "validation_warnings": 38,
+      "review_queue_items": 13,
+      "total_processing_seconds": 1.635,
+      "mean_processing_seconds": 0.409,
+      "human_correction_time": "not_evaluated"
+    }
+  },
+  "edge_cases": {
+    "status": "evaluated",
+    "duplicate_detection": {
+      "expected_pairs": 1,
+      "detected_pairs": 1,
+      "true_positives": 1,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "contradiction_detection": {
+      "expected_pairs": 1,
+      "detected_pairs": 1,
+      "true_positives": 1,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "unsupported_claim_detection": {
+      "gold_id": "edge-05",
+      "extracted": true,
+      "validation_status": "invalid",
+      "status": "detected"
+    }
+  },
+  "official_cases": {
+    "status": "not_evaluated",
+    "reason": "The three official fixed cases and the official whiteboard are not available in this environment. No estimate is fabricated."
+  },
+  "human_correction_time": {
+    "status": "not_evaluated",
+    "reason": "No controlled human correction session was run; processing time alone is not a substitute."
+  },
+  "limitations": [
+    "This is a local development benchmark built from public abstract excerpts plus clearly labelled synthetic edge cases.",
+    "The oracle-text mode is a diagnostic upper bound, not an independent decomposition comparison.",
+    "The paragraph baseline is a local strawman for a general summarizer, not the platform's official baseline.",
+    "Metrics use lexical matching and span overlap; they are reproducible but not a substitute for expert adjudication."
+  ],
+  "total_benchmark_seconds": 5.151,
+  "per_source": [
+    {
+      "source_id": "resnet",
+      "mode": "paragraph_baseline",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 1,
+      "evidence": 1,
+      "nanopublications": 0,
+      "duration_seconds": 1.478
+    },
+    {
+      "source_id": "husk",
+      "mode": "paragraph_baseline",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 1,
+      "evidence": 1,
+      "nanopublications": 0,
+      "duration_seconds": 0.129
+    },
+    {
+      "source_id": "zh-synthetic",
+      "mode": "paragraph_baseline",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 1,
+      "evidence": 1,
+      "nanopublications": 0,
+      "duration_seconds": 0.115
+    },
+    {
+      "source_id": "edge-synthetic",
+      "mode": "paragraph_baseline",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 1,
+      "evidence": 1,
+      "nanopublications": 0,
+      "duration_seconds": 0.11
+    },
+    {
+      "source_id": "resnet",
+      "mode": "claim2nano_heuristic",
+      "task_status": "success",
+      "validation_status": "valid",
+      "claims": 6,
+      "evidence": 6,
+      "nanopublications": 6,
+      "duration_seconds": 0.47
+    },
+    {
+      "source_id": "husk",
+      "mode": "claim2nano_heuristic",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 7,
+      "evidence": 7,
+      "nanopublications": 6,
+      "duration_seconds": 0.455
+    },
+    {
+      "source_id": "zh-synthetic",
+      "mode": "claim2nano_heuristic",
+      "task_status": "success",
+      "validation_status": "valid_with_warnings",
+      "claims": 2,
+      "evidence": 2,
+      "nanopublications": 2,
+      "duration_seconds": 0.217
+    },
+    {
+      "source_id": "edge-synthetic",
+      "mode": "claim2nano_heuristic",
+      "task_status": "partial",
+      "validation_status": "needs_human_review",
+      "claims": 4,
+      "evidence": 4,
+      "nanopublications": 4,
+      "duration_seconds": 0.304
+    },
+    {
+      "source_id": "resnet",
+      "mode": "claim2nano_oracle_text_upper_bound",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 8,
+      "evidence": 8,
+      "nanopublications": 6,
+      "duration_seconds": 0.425
+    },
+    {
+      "source_id": "husk",
+      "mode": "claim2nano_oracle_text_upper_bound",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 8,
+      "evidence": 8,
+      "nanopublications": 6,
+      "duration_seconds": 0.46
+    },
+    {
+      "source_id": "zh-synthetic",
+      "mode": "claim2nano_oracle_text_upper_bound",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 8,
+      "evidence": 8,
+      "nanopublications": 7,
+      "duration_seconds": 0.436
+    },
+    {
+      "source_id": "edge-synthetic",
+      "mode": "claim2nano_oracle_text_upper_bound",
+      "task_status": "partial",
+      "validation_status": "invalid",
+      "claims": 6,
+      "evidence": 6,
+      "nanopublications": 4,
+      "duration_seconds": 0.314
+    }
+  ]
+}

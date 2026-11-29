@@ -1,0 +1,57 @@
+schema_version: "1.0"
+description: >
+  Controlled claim-type vocabulary for Claim2Nano. A claim type describes the
+  epistemic role of an atomic proposition, not the topic of the paper.
+claim_types:
+  experimental_observation:
+    definition: A reported observation or measurement made in a specified experiment or study.
+    cues: [observed, measured, found, showed, exhibited, detected, 观察到, 测量, 发现]
+    causal: false
+  quantitative_result:
+    definition: A finding whose central content is a numeric estimate, count, rate, score, or interval.
+    cues: [percent, "%", HR, CI, p, error, accuracy, concentration, "n =", 百分比, 浓度, 准确率]
+    causal: false
+  causal_claim:
+    definition: A claim that one factor produces, prevents, or changes another, supported by an explicit causal design or causal language.
+    cues: [caused, causes, led to, results in, resulted in, induced, attributable to, 导致, 引起, 造成]
+    causal: true
+  correlational_claim:
+    definition: A claim of statistical association without an asserted causal mechanism.
+    cues: [associated with, correlated with, relationship between, linked to, 相关, 关联]
+    causal: false
+  methodological_claim:
+    definition: A claim about a procedure, instrument, dataset, model, or analysis method.
+    cues: [we used, method, protocol, algorithm, trained, measured by, dataset]
+    causal: false
+  comparative_claim:
+    definition: A claim that compares two or more groups, conditions, materials, or methods.
+    cues: [compared with, higher than, lower than, greater, less than, versus, vs., 相比, 高于, 低于]
+    causal: false
+  theoretical_claim:
+    definition: A claim advanced as a theory, model, or general principle rather than a direct observation.
+    cues: [theory, framework, principle, model predicts, implies]
+    causal: false
+  interpretive_claim:
+    definition: An author's interpretation, explanation, or suggested meaning of observations.
+    cues: [suggest, indicate, interpret, may reflect, likely, we argue]
+    causal: false
+  negative_finding:
+    definition: A claim that a specified effect, difference, or association was absent or not statistically supported.
+    cues: [no significant, not significant, did not, failed to, no effect, no association, 无显著, 不显著, 没有差异]
+    causal: false
+  limitation:
+    definition: A stated constraint on generalizability, validity, measurement, or inference.
+    cues: [limitation, cannot, may not generalize, residual confounding, small sample, 局限, 不能, 样本量小]
+    causal: false
+  hypothesis:
+    definition: A proposed, testable explanation that is not asserted as established.
+    cues: [we hypothesize, hypothesis, may be, could be, possible that, 假设, 可能]
+    causal: false
+  adverse_event:
+    definition: A reported harmful, toxic, or unintended effect.
+    cues: [adverse, toxicity, mortality, harm, side effect, increased risk]
+    causal: false
+  practical_implication:
+    definition: A claim about application, policy, or practice derived from findings.
+    cues: [should, can be used, implication, recommendation, practice]
+    causal: false
