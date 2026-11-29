@@ -2,7 +2,7 @@
 
 **Evidence-grounded scientific claim decomposition and Nanopublication generation — an Agent Skill.**
 
-GitHub repository: `__GITHUB_URL_PENDING__`
+GitHub repository: `https://github.com/2602761453-bit/claim2nano`
 
 Claim2Nano converts scientific prose into atomic, independently verifiable claims,
 binds every exported claim to an exact source span, records provenance and validation,
