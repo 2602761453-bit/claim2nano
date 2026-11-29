@@ -123,7 +123,9 @@ Official cases and human correction time are **not_evaluated**.
 - Repository metadata: public (`private=false`), default branch `main`.
 - Public raw files returned HTTP 200 without authentication:
   - `SKILL.md` (14,827 bytes)
-  - `README.md` (13,824 bytes)
+  - `README.md` (13,846 bytes)
+  - `README_zh.md` (9,776 bytes)
+  - `SUBMISSION_REPORT.md` (8,512 bytes)
   - `src/claim2nano/pipeline.py` (27,677 bytes)
   - `tests/test_pipeline.py` (3,639 bytes)
 - Public repository HTML returned HTTP 200 (307,730 bytes) via a direct GitHub page check.
@@ -134,7 +136,7 @@ Official cases and human correction time are **not_evaluated**.
 - No API keys, passwords, personal data, private research documents, virtual
   environments, caches or `.deps` are part of the repository or final archive.
 
-Verification was repeated after the final URL commit; see below for the final commit.
+Verification was repeated against the immutable commit-SHA raw URLs after the final URL commit.
 
 ## 8. Known limitations
 
